@@ -43,3 +43,4 @@ Information-access rules (leakage prevention):
 - 2026-12-01: arXiv API blocked (HTTP 403). Switched collection to Kaggle snapshot (D11); keyword rules replace arXiv search strings.
 - 2026-12-01: Q3-F1 rule widened before freezing to match guideline scope (68 -> 1,132 matches).
 - 2026-12-01: Seed IDs taken from progress-report links (D12). "Robust Optimization" = 1706.06083 (Madry et al.); "CORAL" = 1612.01939 (Sun, Feng, Saenko), replacing a guessed Deep CORAL ID. Provenance moved out of corpus.json into corpus_provenance.json.
+- 2026-12-01: All 18 seed IDs verified against the progress-report links. Corpus v1 frozen (1,364 docs).
