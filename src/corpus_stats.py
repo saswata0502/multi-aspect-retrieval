@@ -52,7 +52,7 @@ def compute_stats(corpus: list[dict]) -> dict:
         "topical_docs_per_facet": dict(sorted(per_facet.items(), key=lambda kv: (int(kv[0].split("-")[0][1:]), kv[0]))),
         "topical_docs_per_query": {q: len(ids) for q, ids in sorted(per_query.items(), key=lambda kv: int(kv[0][1:]))},
         "topical_docs_in_multiple_queries": multi_query,
-        "abstract_words_median": median(len(d["abstract"].split()) for d in corpus),
+        "abstract_words_median": int(median(len(d["abstract"].split()) for d in corpus)),
         "abstract_words_max": max(len(d["abstract"].split()) for d in corpus),
     }
 
@@ -79,7 +79,9 @@ def to_markdown(s: dict) -> str:
 
 def main() -> int:
     corpus = json.loads(Path("data/corpus.json").read_text())
-    stats = compute_stats(corpus)
+    provenance = json.loads(Path("data/corpus_provenance.json").read_text())
+    # provenance lives in its own file so ranking code never sees it; join here for statistics only
+    stats = compute_stats([{**d, "sources": provenance[d["arxiv_id"]]} for d in corpus])
     Path("results").mkdir(exist_ok=True)
     Path("results/corpus_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
     Path("results/corpus_stats.md").write_text(to_markdown(stats))

@@ -1,0 +1,19 @@
+label,arxiv_id,expected_title,snapshot_title,title_match,verified_from_report
+SelfCheckGPT,2303.08896,SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models,SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models,True,True
+RAG,2005.11401,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,True,True
+Corrective RAG,2401.15884,Corrective Retrieval Augmented Generation,Corrective Retrieval Augmented Generation,True,True
+RAGChecker,2408.08067,RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation,RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation,True,True
+LIME,1602.04938,"""Why Should I Trust You?"": Explaining the Predictions of Any Classifier","""Why Should I Trust You?"": Explaining the Predictions of Any Classifier",True,True
+BERT,1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,True,True
+Explaining Adversarial Examples,1412.6572,Explaining and Harnessing Adversarial Examples,Explaining and Harnessing Adversarial Examples,True,True
+Robust Optimization,1706.06083,Towards Deep Learning Models Resistant to Adversarial Attacks,Towards Deep Learning Models Resistant to Adversarial Attacks,True,True
+Matching Networks,1606.04080,Matching Networks for One Shot Learning,Matching Networks for One Shot Learning,True,True
+Prototypical Networks,1703.05175,Prototypical Networks for Few-shot Learning,Prototypical Networks for Few-shot Learning,True,True
+Debiasing Word Embeddings,1607.06520,Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings,Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings,True,True
+DistilBERT,1910.01108,"DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter","DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",True,True
+Linformer,2006.04768,Linformer: Self-Attention with Linear Complexity,Linformer: Self-Attention with Linear Complexity,True,True
+PPO,1707.06347,Proximal Policy Optimization Algorithms,Proximal Policy Optimization Algorithms,True,True
+Rainbow,1710.02298,Rainbow: Combining Improvements in Deep Reinforcement Learning,Rainbow: Combining Improvements in Deep Reinforcement Learning,True,True
+XLM-R,1911.02116,Unsupervised Cross-lingual Representation Learning at Scale,Unsupervised Cross-lingual Representation Learning at Scale,True,True
+CORAL,1612.01939,Correlation Alignment for Unsupervised Domain Adaptation,Correlation Alignment for Unsupervised Domain Adaptation,True,True
+Gradient Episodic Memory,1706.08840,Gradient Episodic Memory for Continual Learning,Gradient Episodic Memory for Continual Learning,True,True

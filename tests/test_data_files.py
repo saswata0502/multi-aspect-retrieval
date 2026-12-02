@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 QUERIES = ROOT / "data" / "queries.json"
 CORPUS = ROOT / "data" / "corpus.json"
 MANIFEST = ROOT / "data" / "corpus_manifest.json"
+PROVENANCE = ROOT / "data" / "corpus_provenance.json"
+RANKING_VISIBLE_FIELDS = {"arxiv_id", "title", "abstract", "categories", "primary_category", "published", "url"}
 CONFIG = ROOT / "config" / "collection_config.json"
 
 
@@ -63,24 +65,62 @@ def test_corpus_ids_unique_and_versionless(corpus):
 
 
 @corpus_required
+def test_corpus_exposes_only_ranking_visible_fields(corpus):
+    """Leakage guard: no provenance, seed flag or judgment can reach ranking code via corpus.json."""
+    for d in corpus:
+        assert set(d) == RANKING_VISIBLE_FIELDS, d["arxiv_id"]
+
+
+@corpus_required
 def test_corpus_required_fields(corpus):
     allowed = set(json.loads(CONFIG.read_text())["allowed_categories"])
     for d in corpus:
         assert d["title"] and d["abstract"] and d["url"].endswith(d["arxiv_id"])
         assert allowed.intersection(d["categories"]), d["arxiv_id"]
-        assert d["sources"], d["arxiv_id"]
 
 
 @corpus_required
-def test_corpus_unchanged_since_freeze():
-    """Detects any edit to corpus.json after collection."""
+def test_corpus_and_provenance_unchanged_since_freeze():
+    """Detects any edit to corpus.json or corpus_provenance.json after collection."""
     manifest = json.loads(MANIFEST.read_text())
     assert hashlib.sha256(CORPUS.read_bytes()).hexdigest() == manifest["corpus_sha256"]
+    assert hashlib.sha256(PROVENANCE.read_bytes()).hexdigest() == manifest["provenance_sha256"]
 
 
 @corpus_required
-def test_every_facet_search_contributed_docs(corpus):
-    topics = {s for d in corpus for s in d["sources"] if s.startswith("topic:")}
+def test_provenance_covers_corpus_exactly(corpus):
+    prov = json.loads(PROVENANCE.read_text())
+    assert set(prov) == {d["arxiv_id"] for d in corpus} and all(prov.values())
+
+
+@corpus_required
+def test_every_facet_search_contributed_docs():
+    topics = {s for sources in json.loads(PROVENANCE.read_text()).values() for s in sources if s.startswith("topic:")}
     queries = json.loads(QUERIES.read_text())["queries"]
     expected = {f"topic:{f['fid']}" for q in queries for f in q["facets"]}
     assert expected <= topics, f"no docs from: {sorted(expected - topics)}"
+
+
+# ------------------------------------------------------------------ seeds
+@pytest.fixture(scope="module")
+def seeds():
+    return json.loads(CONFIG.read_text())["seeds"]["papers"]
+
+
+def test_eighteen_unique_seeds(seeds):
+    assert len(seeds) == 18 and len({s["arxiv_id"] for s in seeds}) == 18
+
+
+def test_seeds_verified_against_progress_report(seeds):
+    """Gate: every seed ID must be checked against the links in the submitted progress report."""
+    unverified = [s["label"] for s in seeds if s["verified_from_report"] is not True]
+    assert not unverified, f"verify against the progress report: {unverified}"
+
+
+@corpus_required
+def test_seeds_in_corpus_with_official_titles(corpus, seeds):
+    from src.collect_papers import norm_title
+    titles = {d["arxiv_id"]: d["title"] for d in corpus}
+    for s in seeds:
+        assert s["arxiv_id"] in titles, s["label"]
+        assert norm_title(titles[s["arxiv_id"]]) == norm_title(s["title"]), s["label"]
