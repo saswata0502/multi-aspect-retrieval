@@ -1,0 +1,6 @@
+# Stage 1 (corpus + queries). Later stages append rank-bm25, sentence-transformers, matplotlib.
+# After installing, run:  pip freeze > requirements-lock.txt   (exact versions for reproducibility)
+arxiv==2.1.3
+pandas>=2.0
+numpy>=1.26
+pytest>=8.0
