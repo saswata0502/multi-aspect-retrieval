@@ -28,7 +28,7 @@ Information-access rules (leakage prevention):
 
 | Requirement                                                                            | Grade      | Status                            |
 | -------------------------------------------------------------------------------------- | ---------- | --------------------------------- |
-| Corpus >= 1,000 papers                                                                 | B          | in progress (Stage 1)             |
+| Corpus >= 1,000 papers                                                                 | B          | done: corpus-v1, 1,364 docs             |
 | 10 queries x 3 facets                                                                  | B          | done; narratives pending approval |
 | >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | not started                       |
 | BM25                                                                                   | B          | not started                       |
