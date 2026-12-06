@@ -11,7 +11,7 @@
     },
     "dense": {
       "model": "sentence-transformers/all-mpnet-base-v2",
-      "revision": "main",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
       "revision_comment": "After the first run, replace 'main' with the resolved commit hash printed by semantic_retrieval so every later run uses identical weights.",
       "doc_template": "{title}. {abstract}",
       "normalize_embeddings": true,

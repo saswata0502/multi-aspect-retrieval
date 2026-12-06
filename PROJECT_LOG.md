@@ -16,6 +16,10 @@
 | D10 | Corpus fallback: extra background years if dedup < 1,000; biases documented in DATA.md                                                                                                                                     | Guarantees size without adding lexical selection bias                  |
 | D11 | Corpus built from the Kaggle arXiv snapshot (hash-verified) with seeded random sampling, not the live API                                                                                                                  | API returned 403; snapshot gives byte-identical rebuilds               |
 | D12 | Seeds use the exact arXiv IDs from the submitted progress report, checked against official titles; seeds are guaranteed corpus membership only, never pool membership; preliminary judgments are kept outside the pipeline | Prevents misidentified papers and label leakage                        |
+| D13 | BM25: own Okapi implementation (k1=1.5, b=0.75, Lucene IDF), verified against a hand calculation; one preprocessing function for queries and documents; acronyms protected from stemming; curated function-word stopwords keeping domain words (few, one, low, cross) | Transparent and testable; rank-bm25 floors common-term IDF to an arbitrary small value |
+| D14 | Dense: all-mpnet-base-v2 pinned to commit e8c3b32edf5434bc2275fc9bab85f82640a19130, "{title}. {abstract}", L2-normalized, CPU; cache keyed on model, commit, template, corpus hash and ID order; 85/1,364 docs (6.2%) truncated at 384 tokens | Reproducible embeddings; truncation documented as a limitation |
+| D15 | Pools: deterministic round-robin over 5 label-free sources (bm25:query, dense:query, dense:F1-F3), dedup by arXiv ID, exhausted lists skipped, ties by arXiv ID; 15 per query (positions 1-10 core, 11-15 extension); tranche and ranks only in pool_metadata.json; all methods ranked on exactly these pools (rank_within_pool) | Fair, reproducible, fully judged comparison |
+| D16 | Annotation: blind sheets (seeded shuffle, anonymous IDs, no source/rank/score/provenance/seed info); batch1 = core, batch2 = extension; key.json not opened during annotation | Reduces annotator bias; contract minimum completed first |
 
 Information-access rules (leakage prevention):
 
@@ -45,6 +49,7 @@ Information-access rules (leakage prevention):
 - 2026-12-01: Seed IDs taken from progress-report links (D12). "Robust Optimization" = 1706.06083 (Madry et al.); "CORAL" = 1612.01939 (Sun, Feng, Saenko), replacing a guessed Deep CORAL ID. Provenance moved out of corpus.json into corpus_provenance.json.
 - 2026-12-01: All 18 seed IDs verified against the progress-report links. Corpus v1 frozen (1,364 docs).
 - 2026-12-01: Annotation guidelines v1.2 approved and frozen (substantive-evaluation rule, Q1 scope, Q3-F1, Q5-F1, Q6-F2, Q7-F1, Q8-F1 clarifications; queries and facets unchanged).
+- 2026-12-01: Stage 2 runs, pools (150 pairs) and blind annotation sheets built; dense revision pinned.
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
