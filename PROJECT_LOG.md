@@ -45,3 +45,6 @@ Information-access rules (leakage prevention):
 - 2026-12-01: Seed IDs taken from progress-report links (D12). "Robust Optimization" = 1706.06083 (Madry et al.); "CORAL" = 1612.01939 (Sun, Feng, Saenko), replacing a guessed Deep CORAL ID. Provenance moved out of corpus.json into corpus_provenance.json.
 - 2026-12-01: All 18 seed IDs verified against the progress-report links. Corpus v1 frozen (1,364 docs).
 - 2026-12-01: Annotation guidelines v1.2 approved and frozen (substantive-evaluation rule, Q1 scope, Q3-F1, Q5-F1, Q6-F2, Q7-F1, Q8-F1 clarifications; queries and facets unchanged).
+
+## Observations for analysis
+- BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.

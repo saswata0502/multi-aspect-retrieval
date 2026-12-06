@@ -1,0 +1,32 @@
+{
+    "preprocessing": {
+      "comment": "Identical pipeline for queries and documents (src/text_processing.py): split on non-alphanumerics; tokens with >=2 capitals are acronyms (lowercased, plural s removed, never stemmed); single letters dropped; digits kept; curated function-word stopwords (keeps domain words like few, one, low, cross, multi); Porter stemming (nltk).",
+      "version": "v1"
+    },
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "idf": "lucene: ln(1 + (N - df + 0.5) / (df + 0.5))",
+      "fields": "title + abstract"
+    },
+    "dense": {
+      "model": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "main",
+      "revision_comment": "After the first run, replace 'main' with the resolved commit hash printed by semantic_retrieval so every later run uses identical weights.",
+      "doc_template": "{title}. {abstract}",
+      "normalize_embeddings": true,
+      "batch_size": 32,
+      "device": "cpu"
+    },
+    "runs": {
+      "depth": 100
+    },
+    "pool": {
+      "size": 15,
+      "core_size": 10,
+      "source_order": ["bm25:query", "dense:query", "dense:F1", "dense:F2", "dense:F3"]
+    },
+    "annotation": {
+      "shuffle_seed": 20261202
+    }
+  }

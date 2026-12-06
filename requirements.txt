@@ -1,5 +1,8 @@
-# Stage 1 (corpus + queries). Later stages append rank-bm25, sentence-transformers, matplotlib.
 # After installing, run:  pip freeze > requirements-lock.txt   (exact versions for reproducibility)
+# Stage 1
 pandas>=2.0
 numpy>=1.26
 pytest>=8.0
+# Stage 2
+nltk>=3.8                    # Porter stemmer for BM25 preprocessing (no data download needed)
+sentence-transformers>=3.0   # dense retrieval (installs torch and huggingface_hub)
