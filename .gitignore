@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 narratives_review.txt
 data/cache/
+.DS_Store
