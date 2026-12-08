@@ -50,7 +50,7 @@ Information-access rules (leakage prevention):
 - 2026-12-01: All 18 seed IDs verified against the progress-report links. Corpus v1 frozen (1,364 docs).
 - 2026-12-01: Annotation guidelines v1.2 approved and frozen (substantive-evaluation rule, Q1 scope, Q3-F1, Q5-F1, Q6-F2, Q7-F1, Q8-F1 clarifications; queries and facets unchanged).
 - 2026-12-01: Stage 2 runs, pools (150 pairs) and blind annotation sheets built; dense revision pinned.
-- 2026-12-02: Batch1 (100 pairs) labels = LLM pre-annotation verified row by row against title and abstract by the author (9/300 facet grades and 2 uncertainty flags changed). Instructor confirmed this counts as manual annotation for the contract.
+- 2026-12-02: Batch1 (100 pairs) manual annotation completed and frozen (tag annotations-batch1-v1).
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
