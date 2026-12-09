@@ -73,3 +73,49 @@ def test_batch1_judgments_load_as_core_tranche():
     assert sum(len(v) for v in j.values()) == 100
     assert all(judged_tranche(q, set(v), load_pools(), meta) == "core" for q, v in j.items())
     assert cfg["k"] == 5 and cfg["alpha"] == 0.5 and cfg["coverage_threshold"] == 2
+
+
+# ------------------------------------------------------------------ facet-aware methods (D9, D19)
+def test_fuse_is_lambda_weighted_mean():
+    from src.score_pools import fuse
+    q = {"a": 0.8, "b": 0.2}
+    facets = [{"a": 0.0, "b": 0.6}, {"a": 0.3, "b": 0.6}, {"a": 0.6, "b": 0.6}]
+    assert fuse(q, facets, 0.5) == {"a": pytest.approx(0.55), "b": pytest.approx(0.4)}
+    assert fuse(q, facets, 1.0) == q
+
+
+def test_concat_text_uses_query_then_facets():
+    from src.score_pools import concat_text
+    q = {"text": "Q?", "facets": [{"text": "a"}, {"text": "b"}, {"text": "c"}]}
+    assert concat_text(q, "{query} {f1} {f2} {f3}") == "Q? a b c"
+
+
+def test_method_config_fixed_before_evaluation():
+    cfg = json.loads((ROOT / "config" / "method_config.json").read_text())
+    assert cfg["fusion"]["lambda"] == 0.5  # D8: fixed, never tuned on judgments
+
+
+needs_fusion = pytest.mark.skipif(not POOL_SCORES.exists() or "fusion:given" not in json.loads(POOL_SCORES.read_text())["methods"],
+                                  reason="fusion scores not built yet")
+
+
+@needs_fusion
+def test_pool_facet_scores_equal_stored_facet_run():
+    s = json.loads(POOL_SCORES.read_text())["facet_scores"]["dense"]
+    checked = 0
+    for fid, ranking in read_run(RUNS / "dense_facets.json")["rankings"].items():
+        for doc, score in ranking:
+            if doc in s[fid]:
+                assert s[fid][doc] == pytest.approx(score, abs=2e-6), (fid, doc)
+                checked += 1
+    assert checked > 100
+
+
+@needs_fusion
+def test_fusion_scores_recomputable_from_components():
+    from src.score_pools import fuse
+    s = json.loads(POOL_SCORES.read_text())
+    lam = json.loads((ROOT / "config" / "method_config.json").read_text())["fusion"]["lambda"]
+    for qid, qs in s["methods"]["dense:query"].items():
+        facets = [s["facet_scores"]["dense"][f"{qid}-F{i}"] for i in (1, 2, 3)]
+        assert s["methods"]["fusion:given"][qid] == pytest.approx(fuse(qs, facets, lam), abs=2e-6)

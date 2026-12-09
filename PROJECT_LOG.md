@@ -21,6 +21,8 @@
 | D15 | Pools: deterministic round-robin over 5 label-free sources (bm25:query, dense:query, dense:F1-F3), dedup by arXiv ID, exhausted lists skipped, ties by arXiv ID; 15 per query (positions 1-10 core, 11-15 extension); tranche and ranks only in pool_metadata.json; all methods ranked on exactly these pools (rank_within_pool) | Fair, reproducible, fully judged comparison |
 | D16 | Annotation: blind sheets (seeded shuffle, anonymous IDs, no source/rank/score/provenance/seed info); batch1 = core, batch2 = extension; key.json not opened during annotation | Reduces annotator bias; contract minimum completed first |
 | D17 | Metric details (implements D7/D2, fixed 2026-12-08 before any facet-aware run): linear gain 0/1/2; S-recall denominator = facets covered (grade 2) by at least one judged paper of the query; greedy alpha-nDCG ideal with ties by arXiv ID; random baseline as exact closed-form expectation (verified against enumeration); methods scored on every pooled paper (pool_scores.json) since depth-100 runs miss some pooled papers; evaluation set = fully judged tranche only (core now, full pool once batch2 is final) | A facet nobody in the pool covers is unreachable for every method; exact expectations avoid sampling noise |
+| D18 | Primary evaluation = batch1 core (100 pairs), fixed regardless of results. Batch2 deferred, not dropped: if annotated after facet-aware results are seen, its results are reported only as a secondary post-hoc analysis, with that disclosed (decided 2026-12-08, before any facet-aware run) | Prevents outcome-dependent expansion of the test set (D4) |
+| D19 | Main method fusion:given = 0.5 * cos(q, d) + 0.5 * mean_f cos(f, d): dense encoder and document embeddings as dense:query, facet text embedded alone, mean over facets (not max), no score normalization. D3 arms: dense:query / dense:query+facets (one embedding of "{query} {f1} {f2} {f3}") / fusion:given. Config: config/method_config.json. Fixed 2026-12-08 and committed before first evaluation | Arms 2 and 3 see the same words, so their difference isolates facet structure; mean rewards multi-facet papers |
 
 Information-access rules (leakage prevention):
 
@@ -53,6 +55,8 @@ Information-access rules (leakage prevention):
 - 2026-12-01: Stage 2 runs, pools (150 pairs) and blind annotation sheets built; dense revision pinned.
 - 2026-12-02: Batch1 (100 pairs) manual annotation completed and frozen (tag annotations-batch1-v1).
 - 2026-12-08: Metrics (nDCG@5, S-recall@5, alpha-nDCG@5) and exact random baseline implemented (D17); BM25 and dense query-only evaluated on batch1 (results/eval_baselines.md).
+- 2026-12-08: D18: batch1 fixed as primary evaluation; batch2 deferred (post-hoc and disclosed if added later).
+- 2026-12-08: D19: facet-aware fusion and D3 ablation arms specified and committed before evaluation.
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
