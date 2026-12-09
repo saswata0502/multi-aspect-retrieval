@@ -1,0 +1,14 @@
+{
+  "comment": "Facet-aware methods (D3, D8, D9, D19). Fixed before any facet-aware method is evaluated. Label-free: query text, facet text, title + abstract only.",
+  "fusion": {
+    "lambda": 0.5,
+    "formula": "score(d) = lambda * cos(q, d) + (1 - lambda) * mean_f cos(f, d)",
+    "encoder": "same dense model, revision and document embeddings as dense:query",
+    "facet_input": "facet text alone (as in dense:F1-F3)",
+    "normalization": "none: all scores are cosines from the same encoder"
+  },
+  "concatenation_arm": {
+    "input_template": "{query} {f1} {f2} {f3}",
+    "comment": "D3 ablation arm 2: same text as fusion, but one embedding (no facet structure)"
+  }
+}
