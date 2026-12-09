@@ -20,6 +20,7 @@
 | D14 | Dense: all-mpnet-base-v2 pinned to commit e8c3b32edf5434bc2275fc9bab85f82640a19130, "{title}. {abstract}", L2-normalized, CPU; cache keyed on model, commit, template, corpus hash and ID order; 85/1,364 docs (6.2%) truncated at 384 tokens | Reproducible embeddings; truncation documented as a limitation |
 | D15 | Pools: deterministic round-robin over 5 label-free sources (bm25:query, dense:query, dense:F1-F3), dedup by arXiv ID, exhausted lists skipped, ties by arXiv ID; 15 per query (positions 1-10 core, 11-15 extension); tranche and ranks only in pool_metadata.json; all methods ranked on exactly these pools (rank_within_pool) | Fair, reproducible, fully judged comparison |
 | D16 | Annotation: blind sheets (seeded shuffle, anonymous IDs, no source/rank/score/provenance/seed info); batch1 = core, batch2 = extension; key.json not opened during annotation | Reduces annotator bias; contract minimum completed first |
+| D17 | Metric details (implements D7/D2, fixed 2026-12-08 before any facet-aware run): linear gain 0/1/2; S-recall denominator = facets covered (grade 2) by at least one judged paper of the query; greedy alpha-nDCG ideal with ties by arXiv ID; random baseline as exact closed-form expectation (verified against enumeration); methods scored on every pooled paper (pool_scores.json) since depth-100 runs miss some pooled papers; evaluation set = fully judged tranche only (core now, full pool once batch2 is final) | A facet nobody in the pool covers is unreachable for every method; exact expectations avoid sampling noise |
 
 Information-access rules (leakage prevention):
 
@@ -34,10 +35,10 @@ Information-access rules (leakage prevention):
 | -------------------------------------------------------------------------------------- | ---------- | --------------------------------- |
 | Corpus >= 1,000 papers                                                                 | B          | done: corpus-v1, 1,364 docs             |
 | 10 queries x 3 facets                                                                  | B          | done; narratives pending approval |
-| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | not started                       |
-| BM25                                                                                   | B          | not started                       |
-| nDCG@5, S-recall@5                                                                     | B          | not started                       |
-| Semantic ranking + BM25 comparison, per-query results                                  | B+         | not started                       |
+| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | done: batch1, 100 pairs           |
+| BM25                                                                                   | B          | done                              |
+| nDCG@5, S-recall@5                                                                     | B          | done (+ alpha-nDCG@5, random baseline) |
+| Semantic ranking + BM25 comparison, per-query results                                  | B+         | results computed (results/eval_baselines.md); write-up pending |
 | Facet-aware reranking, 3-method comparison, 3 detailed query analyses                  | A-         | not started                       |
 | alpha-nDCG@5, ablation, coverage-vs-relevance analysis, failure cases, reproducibility | A          | not started                       |
 
@@ -51,6 +52,7 @@ Information-access rules (leakage prevention):
 - 2026-12-01: Annotation guidelines v1.2 approved and frozen (substantive-evaluation rule, Q1 scope, Q3-F1, Q5-F1, Q6-F2, Q7-F1, Q8-F1 clarifications; queries and facets unchanged).
 - 2026-12-01: Stage 2 runs, pools (150 pairs) and blind annotation sheets built; dense revision pinned.
 - 2026-12-02: Batch1 (100 pairs) manual annotation completed and frozen (tag annotations-batch1-v1).
+- 2026-12-08: Metrics (nDCG@5, S-recall@5, alpha-nDCG@5) and exact random baseline implemented (D17); BM25 and dense query-only evaluated on batch1 (results/eval_baselines.md).
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
