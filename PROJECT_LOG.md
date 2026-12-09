@@ -59,6 +59,7 @@ Information-access rules (leakage prevention):
 - 2026-12-08: D18: batch1 fixed as primary evaluation; batch2 deferred (post-hoc and disclosed if added later).
 - 2026-12-08: D19: facet-aware fusion and D3 ablation arms specified and committed before evaluation.
 - 2026-12-08: D20: exploratory greedy rerankers (xquad:given, mmr:query) specified and committed before first run.
+- 2026-12-08: D20 results: neither exploratory reranker beats fusion:given or dense:query+facets. Post-hoc, label-free diagnostic added to results/eval_exploratory.md (estimated coverage rises for all facets after one pick; facet-term share 0.49 -> 0.34 by step 5). No parameter changed.
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.

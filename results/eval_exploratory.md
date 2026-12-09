@@ -105,6 +105,27 @@ With 10 queries, splits such as 4/3/3 are well within chance; treat them as desc
 | Q9 | 0.673 | 0.800 | 0.885 | 0.953 | 0.976 | 0.917 | 0.812 |
 | Q10 | 0.691 | 0.775 | 0.494 | 0.888 | 0.820 | 0.765 | 0.276 |
 
+## Post-hoc diagnostic: estimated vs. annotated coverage (added after seeing these results)
+
+> Descriptive only; added after the D20 results were observed and not used to change any parameter. Uses xquad:given's own (label-free) coverage estimates.
+
+| Query | est. coverage before step 2 (F1, F2, F3) | before step 5 | facet-term share, step 1 | step 5 |
+| --- | --- | --- | ---: | ---: |
+| Q1 | [0.351, 0.516, 0.463] | [0.416, 0.516, 0.599] | 0.46 | 0.34 |
+| Q2 | [0.504, 0.387, 0.249] | [0.573, 0.387, 0.249] | 0.56 | 0.51 |
+| Q3 | [0.535, 0.382, 0.46] | [0.563, 0.444, 0.567] | 0.43 | 0.29 |
+| Q4 | [0.687, 0.606, 0.734] | [0.687, 0.606, 0.734] | 0.50 | 0.22 |
+| Q5 | [0.49, 0.474, 0.47] | [0.562, 0.474, 0.47] | 0.49 | 0.40 |
+| Q6 | [0.599, 0.414, 0.4] | [0.599, 0.426, 0.423] | 0.40 | 0.26 |
+| Q7 | [0.501, 0.414, 0.349] | [0.501, 0.46, 0.576] | 0.51 | 0.48 |
+| Q8 | [0.507, 0.425, 0.574] | [0.579, 0.425, 0.574] | 0.48 | 0.28 |
+| Q9 | [0.62, 0.569, 0.364] | [0.691, 0.662, 0.364] | 0.51 | 0.34 |
+| Q10 | [0.166, 0.705, 0.599] | [0.387, 0.72, 0.599] | 0.54 | 0.30 |
+
+Mean facet-term share of the selected paper's score: 0.49 at step 1, 0.34 at step 5. Mean top-5 overlap with dense:query: fusion:given 4.3, xquad:given 4.4, mmr:query 3.0, dense:query+facets 3.5.
+
+Reading: one selected paper is typically similar (cosine 0.35-0.7) to all three facets of its query, so estimated coverage rises for every facet at once, including facets the paper does not address per the annotations (e.g., Q6 rank 1: F3 grade 0, estimated F3 coverage 0.40). All (1 - c_f) factors shrink together, the facet term fades, and the ranking moves slightly toward query-only relevance.
+
 ## Illustrative case Q6 (chosen before this run as the query where fusion lost coverage; not used to select anything)
 
 **fusion:given** (S-recall@r: 0.333, 0.667, 0.667, 0.667, 0.667)

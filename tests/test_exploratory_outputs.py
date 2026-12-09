@@ -75,3 +75,14 @@ def test_exploratory_rankings_are_permutations_of_judged_sets():
         for q, ranking in by_q.items():
             assert sorted(ranking) == sorted(j[q]), (m, q)
     assert e["first_pick"]["xquad_vs_clipped_fusion"] == "10/10"
+
+
+@have_expl
+def test_posthoc_diagnostic_labeled_and_label_free():
+    import inspect
+    from src.evaluate_exploratory import coverage_diagnostic
+    params = " ".join(inspect.signature(coverage_diagnostic).parameters).lower()
+    assert not any(w in params for w in ("judg", "grade", "label"))
+    e = json.loads(EXPL.read_text())
+    assert e["posthoc_coverage_diagnostic"]["status"].startswith("POST-HOC")
+    assert "Post-hoc diagnostic" in (RESULTS / "eval_exploratory.md").read_text()

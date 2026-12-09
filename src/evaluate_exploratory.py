@@ -75,6 +75,34 @@ def first_pick_agreement(candidates, pool_scores, rankings, xcfg) -> dict:
             "mmr_vs_raw_dense_query": f"{sum(r['mmr_first'] == r['dense_query_raw_first'] for r in rows.values())}/{n}"}
 
 
+def coverage_diagnostic(candidates: dict[str, list[str]], pool_scores: dict, rankings: dict, xcfg: dict, k: int) -> dict:
+    """POST-HOC diagnostic (added after seeing D20 results). Label-free: xquad's own estimated coverage.
+
+    Reports, per query, estimated facet coverage before step 2 and before step k, the share of the
+    selected paper's score that comes from the facet term at step 1 and step k, and the top-k overlap
+    of each greedy/fusion method with dense:query.
+    """
+    x = xcfg["xquad:given"]
+    rows = {}
+    for q, cand in candidates.items():
+        cand = sorted(cand)
+        qcos = pool_scores["methods"]["dense:query"][q]
+        fcos = [pool_scores["facet_scores"]["dense"][f"{q}-F{i}"] for i in (1, 2, 3)]
+        _, trace = xquad_rerank(cand, qcos, fcos, x["lambda"], x["facet_weights"])
+        steps = [trace[0], trace[min(k, len(trace)) - 1]]
+        share = [((t["score"] - x["lambda"] * max(0.0, qcos[t["selected"]])) / t["score"]) if t["score"] > 0 else None
+                 for t in steps]
+        rows[q] = {"coverage_before_step2": [round(c, 3) for c in trace[1]["coverage_before"]] if len(trace) > 1 else None,
+                   f"coverage_before_step{k}": [round(c, 3) for c in steps[1]["coverage_before"]],
+                   "facet_share_step1": round(share[0], 3), f"facet_share_step{k}": round(share[1], 3)}
+    overlap = {m: mean([len(set(rankings[m][q][:k]) & set(rankings["dense:query"][q][:k])) for q in candidates])
+               for m in ("fusion:given", "xquad:given", "mmr:query", "dense:query+facets")}
+    return {"status": "POST-HOC: added after observing D20 results; descriptive only, not used to change anything",
+            "per_query": rows, "mean_facet_share_step1": mean([r["facet_share_step1"] for r in rows.values()]),
+            f"mean_facet_share_step{k}": mean([r[f"facet_share_step{k}"] for r in rows.values()]),
+            "topk_overlap_with_dense_query": overlap}
+
+
 def run(judgments, pool_scores, doc_sim, xcfg, ecfg) -> dict:
     qids = sorted(judgments, key=lambda q: int(q[1:]))
     candidates = {q: sorted(judgments[q]) for q in qids}            # judged set: IDs only
@@ -93,7 +121,8 @@ def run(judgments, pool_scores, doc_sim, xcfg, ecfg) -> dict:
     return {"rankings": rankings, "per_query": per_query, "mean": means, "coverage_at_rank": coverage,
             "coverage_at_rank_mean": coverage_mean, "comparisons": comparisons,
             "xquad_minus_fusion": {x: [[q, round(d, 6)] for q, d in v] for x, v in deltas.items()},
-            "first_pick": first_pick_agreement(candidates, pool_scores, rankings, xcfg)}
+            "first_pick": first_pick_agreement(candidates, pool_scores, rankings, xcfg),
+            "posthoc_coverage_diagnostic": coverage_diagnostic(candidates, pool_scores, rankings, xcfg, k)}
 
 
 def to_markdown(res, judgments, titles, ecfg) -> str:
@@ -127,6 +156,22 @@ def to_markdown(res, judgments, titles, ecfg) -> str:
     for x in METRICS:
         L += ["", f"## Per query: {names[x]}", "", "| Query | " + " | ".join(METHODS) + " |", "| --- |" + " ---: |" * len(METHODS)]
         L += [f"| {q} | " + " | ".join(fmt(res["per_query"][m][q][x]) for m in METHODS) + " |" for q in qids]
+    dg = res["posthoc_coverage_diagnostic"]
+    L += ["", "## Post-hoc diagnostic: estimated vs. annotated coverage (added after seeing these results)", "",
+          "> Descriptive only; added after the D20 results were observed and not used to change any parameter. "
+          "Uses xquad:given's own (label-free) coverage estimates.", "",
+          f"| Query | est. coverage before step 2 (F1, F2, F3) | before step {k} | facet-term share, step 1 | step {k} |",
+          "| --- | --- | --- | ---: | ---: |"]
+    for q2, r in dg["per_query"].items():
+        L.append(f"| {q2} | {r['coverage_before_step2']} | {r[f'coverage_before_step{k}']} | "
+                 f"{r['facet_share_step1']:.2f} | {r[f'facet_share_step{k}']:.2f} |")
+    L += ["", f"Mean facet-term share of the selected paper's score: {dg['mean_facet_share_step1']:.2f} at step 1, "
+          f"{dg[f'mean_facet_share_step{k}']:.2f} at step {k}. Mean top-{k} overlap with dense:query: "
+          + ", ".join(f"{m} {v:.1f}" for m, v in dg["topk_overlap_with_dense_query"].items()) + ".", "",
+          "Reading: one selected paper is typically similar (cosine 0.35-0.7) to all three facets of its query, so "
+          "estimated coverage rises for every facet at once, including facets the paper does not address per the "
+          "annotations (e.g., Q6 rank 1: F3 grade 0, estimated F3 coverage 0.40). All (1 - c_f) factors shrink "
+          "together, the facet term fades, and the ranking moves slightly toward query-only relevance."]
     q = ILLUSTRATIVE
     L += ["", f"## Illustrative case {q} (chosen before this run as the query where fusion lost coverage; "
           "not used to select anything)", ""]
