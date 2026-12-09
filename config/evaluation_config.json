@@ -1,0 +1,10 @@
+{
+  "comment": "Decision D7 (metrics) and D2 (random baseline). Fixed before any method is evaluated.",
+  "k": 5,
+  "ndcg_gain": "max facet grade, linear (0/1/2)",
+  "coverage_threshold": 2,
+  "alpha": 0.5,
+  "alpha_ndcg_ideal": "greedy",
+  "s_recall_denominator": "facets covered by at least one judged document in the query's pool",
+  "judged_sheets": ["data/annotation/batch1_judged.csv", "data/annotation/batch2_judged.csv"]
+}
