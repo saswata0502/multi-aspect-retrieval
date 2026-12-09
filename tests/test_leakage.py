@@ -8,7 +8,7 @@ from src.data_io import load_corpus, load_queries
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 RANKING_MODULES = ["text_processing.py", "bm25_retrieval.py", "semantic_retrieval.py", "pool_candidates.py", "data_io.py",
-                   "score_pools.py"]
+                   "score_pools.py", "greedy_rerank.py", "doc_similarity.py"]
 FORBIDDEN_IN_RANKING = ["corpus_provenance", "seed_check", '"seeds"', "preliminary", "data/annotation", "annotation_sheet",
                         "batch1", "batch2", "key.json", "narrative", "guideline", "judgment", "grade"]
 

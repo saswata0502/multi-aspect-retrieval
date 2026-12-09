@@ -1,0 +1,25 @@
+{
+  "comment": "EXPLORATORY extensions (D20), conceived AFTER observing the D3 ablation results. Not part of the pre-specified ablation. All parameters fixed before the first run and never tuned on judgments.",
+  "xquad:given": {
+    "description": "Max-coverage semantic reranking inspired by xQuAD (not the standard xQuAD algorithm)",
+    "lambda": 0.5,
+    "facet_weights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+    "relevance": "max(0, cosine) for query-document and facet-document",
+    "coverage": "c_f(S) = max over selected s of r_f(s); c_f(empty) = 0",
+    "score": "lambda * r_q(d) + (1 - lambda) * sum_f w_f * r_f(d) * (1 - c_f(S))",
+    "score_bounds": [0.0, 1.0]
+  },
+  "mmr:query": {
+    "description": "Maximal Marginal Relevance, facet-agnostic document-diversity baseline",
+    "lambda": 0.5,
+    "relevance": "max(0, cosine) query-document",
+    "similarity": "max(0, cosine) document-document (data/runs/doc_similarity.json)",
+    "score": "lambda * r_q(d) - (1 - lambda) * max over selected s of sim(d, s) (0 if none selected); not clipped",
+    "score_bounds": [-0.5, 0.5]
+  },
+  "greedy": {
+    "candidate_set": "the query's judged papers (passed in by evaluation code; carries no grade information)",
+    "tie_break": "higher score first (compared after rounding to 12 decimals), then arXiv ID ascending",
+    "recompute": "all candidate scores recomputed after every selection"
+  }
+}
