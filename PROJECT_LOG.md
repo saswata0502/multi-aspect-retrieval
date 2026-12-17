@@ -24,6 +24,8 @@
 | D18 | Primary evaluation = batch1 core (100 pairs), fixed regardless of results. Batch2 deferred, not dropped: if annotated after facet-aware results are seen, its results are reported only as a secondary post-hoc analysis, with that disclosed (decided 2026-12-08, before any facet-aware run) | Prevents outcome-dependent expansion of the test set (D4) |
 | D19 | Main method fusion:given = 0.5 * cos(q, d) + 0.5 * mean_f cos(f, d): dense encoder and document embeddings as dense:query, facet text embedded alone, mean over facets (not max), no score normalization. D3 arms: dense:query / dense:query+facets (one embedding of "{query} {f1} {f2} {f3}") / fusion:given. Config: config/method_config.json. Fixed 2026-12-08 and committed before first evaluation | Arms 2 and 3 see the same words, so their difference isolates facet structure; mean rewards multi-facet papers |
 | D20 | EXPLORATORY, conceived after observing the D3 results, not part of the pre-specified ablation: (1) xquad:given, max-coverage semantic reranking inspired by xQuAD (not standard xQuAD): score = 0.5 r_q + 0.5 sum_f (1/3) r_f (1 - c_f), r = max(0, cos), c_f = max r_f over selected, greedy, recomputed each step; (2) mmr:query, 0.5 r_q - 0.5 max sim(d, s), sim = max(0, cos), final scores not clipped. Both rerank the judged set; ties by score (12 decimals) then arXiv ID. Config: config/exploratory_config.json; similarities: data/runs/doc_similarity.json; results: results/eval_exploratory.*. Fixed and committed 2026-12-08 before the first run; no tuning; pools, judgments, original configs and primary results unchanged; Q6 illustrative only | Tests whether tracking coverage (vs. static fusion) or generic diversity (MMR) changes facet coverage; labeled exploratory because it was designed after seeing results |
+| D21 | POST-HOC facet entropy analysis, prompted by presentation feedback after all experiments: grade-2 counts per facet in each query's judged pool, Shannon entropy (base 2), normalized by log2 3; grade >= 1 as sensitivity; total grade-2 and coverable facets reported alongside; descriptive Spearman associations (no p-values). Code src/facet_entropy.py, results results/facet_entropy.*. Plus post-hoc report diagnostics (src/report_analysis.py). Added 2026-12-17; not used to change any method, parameter, pool or judgment | Answers the presentation question; entropy describes the judged pool, not the corpus or ranked-list coverage |
+| D22 | config/evaluation_config.json judged_sheets corrected to batch1 only (it also named batch2_judged.csv, which does not exist and was always skipped). Verified 2026-12-17: outputs byte-identical before the change; after it only the embedded config copy in the results JSON changed (report/10_verification_log.md) | Config now states the evaluated set (D18) accurately |
 
 Information-access rules (leakage prevention):
 
@@ -34,16 +36,18 @@ Information-access rules (leakage prevention):
 
 ## Milestone tracker
 
+Summarizes the grade contract; the contract itself is not in the repository. All requirements confirmed complete by the owner on 2026-12-17. Checklist with evidence: report/01_contract_checklist.md.
+
 | Requirement                                                                            | Grade      | Status                            |
 | -------------------------------------------------------------------------------------- | ---------- | --------------------------------- |
 | Corpus >= 1,000 papers                                                                 | B          | done: corpus-v1, 1,364 docs             |
-| 10 queries x 3 facets                                                                  | B          | done; narratives pending approval |
-| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | done: batch1, 100 pairs           |
+| 10 queries x 3 facets                                                                  | B          | done; guidelines v1.2 approved (narratives-v1) |
+| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | done: batch1, 100 pairs (manual, single annotator, owner-confirmed) |
 | BM25                                                                                   | B          | done                              |
 | nDCG@5, S-recall@5                                                                     | B          | done (+ alpha-nDCG@5, random baseline) |
-| Semantic ranking + BM25 comparison, per-query results                                  | B+         | results computed (results/eval_baselines.md); write-up pending |
-| Facet-aware reranking, 3-method comparison, 3 detailed query analyses                  | A-         | not started                       |
-| alpha-nDCG@5, ablation, coverage-vs-relevance analysis, failure cases, reproducibility | A          | not started                       |
+| Semantic ranking + BM25 comparison, per-query results                                  | B+         | done: results/eval_*.md, report/03 |
+| Facet-aware reranking, 3-method comparison, 3 detailed query analyses                  | A-         | done: fusion (D19); report/03; report/04 (Q5, Q6, Q2) |
+| alpha-nDCG@5, ablation, coverage-vs-relevance analysis, failure cases, reproducibility | A          | done: results/ablation.*, report/03, report/06, report/08, report/10 |
 
 ## Change log
 
@@ -60,6 +64,10 @@ Information-access rules (leakage prevention):
 - 2026-12-08: D19: facet-aware fusion and D3 ablation arms specified and committed before evaluation.
 - 2026-12-08: D20: exploratory greedy rerankers (xquad:given, mmr:query) specified and committed before first run.
 - 2026-12-08: D20 results: neither exploratory reranker beats fusion:given or dense:query+facets. Post-hoc, label-free diagnostic added to results/eval_exploratory.md (estimated coverage rises for all facets after one pick; facet-term share 0.49 -> 0.34 by step 5). No parameter changed.
+- 2026-12-17: Final-report branch. Byte-identical reproduction of all outputs verified; D22 config correction (results unchanged); D21 post-hoc entropy analysis; report analyses (ablation, case studies Q5/Q6/Q2, failure cases, annotation uncertainty); 8 figures; README; report/ materials. matplotlib added (requirements, lock).
+- 2026-12-17: Reporting-wording adjustments after review; no data, ranking, parameter or metric value changed (all eval outputs byte-identical). (1) Normalized facet entropy reported as a continuous value only: the descriptive balanced/moderate/imbalanced bands were removed from src/facet_entropy.py, results and report. (2) A3 vs A2 is stated as 'static fusion did not outperform concatenation under our experimental setup', not as evidence that separate facet modelling adds nothing. (3) Q2 is presented as one observed case of premature facet suppression, not a general explanation of coverage-aware underperformance. (4) MMR failure analysis separates observed ranking changes from inferred explanations. (5) D17's S-recall denominator (coverable facets only) is documented as our own evaluation design decision; the extracted TREC 2009 Web Track overview text did not explicitly support it, so it is no longer attributed to TREC. D17 itself is unchanged.
+- 2026-12-17: PENDING OWNER CONFIRMATION (not resolved here): (a) the batch1 annotation process, including any LLM assistance and the extent of manual review; (b) why the batch1 completion entry above is dated 2026-12-02 while the freezing commit 3cb48cf is dated 2026-12-07. The 2026-12-02 entry is left unchanged.
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
+- 2026-12-17: Owner confirmations resolving the PENDING entry above: (a) batch1 annotation was entirely manual, by a single annotator (the owner); no LLM was used to generate or assist with the final relevance judgments; no inter-annotator agreement was measured (documented as a limitation). (b) The 2026-12-02 vs 2026-12-07 date difference is left as recorded, without explanation. (c) All requirements of the cumulative A-level grade contract are complete. Documentation updated accordingly; the PENDING entry is kept as a historical record.

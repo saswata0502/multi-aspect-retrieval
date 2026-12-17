@@ -1,0 +1,2342 @@
+{
+ "status": "Case studies; xquad/mmr EXPLORATORY, entropy POST-HOC",
+ "cases": {
+  "Q5": {
+   "query": "How can models learn from limited labels?",
+   "purpose": "Learning from limited labels: why concatenated facets outperform dense query-only",
+   "facets": [
+    "Few-shot and one-shot classification",
+    "Metric-based learning for limited-data classification",
+    "Generalization to previously unseen classes"
+   ],
+   "entropy": {
+    "n_judged": 10,
+    "grade2_counts": [
+     3,
+     2,
+     4
+    ],
+    "grade2_distribution": [
+     0.3333,
+     0.2222,
+     0.4444
+    ],
+    "total_grade2": 9,
+    "coverable_facets": 3,
+    "papers_with_any_grade2": 5,
+    "entropy": 1.5304930567574826,
+    "normalized_entropy": 0.9656336071428252,
+    "sensitivity_grade_ge1_counts": [
+     7,
+     7,
+     5
+    ],
+    "sensitivity_entropy": 1.568316493272887,
+    "sensitivity_normalized_entropy": 0.989497538622715
+   },
+   "methods": {
+    "bm25:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      },
+      {
+       "arxiv_id": "2306.03288",
+       "title": "Deep Learning From Crowdsourced Labels: Coupled Cross-entropy Minimization, Identifiability, and Regularization",
+       "grades": [
+        1,
+        0,
+        0
+       ],
+       "cos_query": 0.463246,
+       "cos_facets": [
+        0.34292,
+        0.332452,
+        0.302281
+       ]
+      },
+      {
+       "arxiv_id": "2301.06013",
+       "title": "Rethinking Precision of Pseudo Label: Test-Time Adaptation via Complementary Learning",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.503427,
+       "cos_facets": [
+        0.379669,
+        0.418358,
+        0.360431
+       ]
+      },
+      {
+       "arxiv_id": "2307.04033",
+       "title": "Probabilistic Test-Time Generalization by Variational Neighbor-Labeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.528405,
+       "cos_facets": [
+        0.363983,
+        0.397184,
+        0.405146
+       ]
+      },
+      {
+       "arxiv_id": "2307.12226",
+       "title": "Geometry-Aware Adaptation for Pretrained Models",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.50316,
+       "cos_facets": [
+        0.490434,
+        0.473788,
+        0.470306
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.5773584151532217,
+      "s_recall": 0.3333333333333333,
+      "alpha_ndcg": 0.2823060634959077
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    },
+    "dense:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2307.04033",
+       "title": "Probabilistic Test-Time Generalization by Variational Neighbor-Labeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.528405,
+       "cos_facets": [
+        0.363983,
+        0.397184,
+        0.405146
+       ]
+      },
+      {
+       "arxiv_id": "2301.06013",
+       "title": "Rethinking Precision of Pseudo Label: Test-Time Adaptation via Complementary Learning",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.503427,
+       "cos_facets": [
+        0.379669,
+        0.418358,
+        0.360431
+       ]
+      },
+      {
+       "arxiv_id": "2307.12226",
+       "title": "Geometry-Aware Adaptation for Pretrained Models",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.50316,
+       "cos_facets": [
+        0.490434,
+        0.473788,
+        0.470306
+       ]
+      },
+      {
+       "arxiv_id": "2306.03288",
+       "title": "Deep Learning From Crowdsourced Labels: Coupled Cross-entropy Minimization, Identifiability, and Regularization",
+       "grades": [
+        1,
+        0,
+        0
+       ],
+       "cos_query": 0.463246,
+       "cos_facets": [
+        0.34292,
+        0.332452,
+        0.302281
+       ]
+      },
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.37381935507050307,
+      "s_recall": 0.3333333333333333,
+      "alpha_ndcg": 0.16403062454121428
+     },
+     "coverage_at_rank": [
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    },
+    "dense:query+facets": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2003.12060",
+       "title": "Negative Margin Matters: Understanding Margin in Few-shot Classification",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.380719,
+       "cos_facets": [
+        0.646219,
+        0.543934,
+        0.346731
+       ]
+      },
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      },
+      {
+       "arxiv_id": "1703.05175",
+       "title": "Prototypical Networks for Few-shot Learning",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.362591,
+       "cos_facets": [
+        0.644064,
+        0.396923,
+        0.442736
+       ]
+      },
+      {
+       "arxiv_id": "2307.12226",
+       "title": "Geometry-Aware Adaptation for Pretrained Models",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.50316,
+       "cos_facets": [
+        0.490434,
+        0.473788,
+        0.470306
+       ]
+      },
+      {
+       "arxiv_id": "2206.02029",
+       "title": "Guided Deep Metric Learning",
+       "grades": [
+        1,
+        1,
+        0
+       ],
+       "cos_query": 0.382663,
+       "cos_facets": [
+        0.367278,
+        0.570056,
+        0.360891
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.934397461243829,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.944855040713175
+     },
+     "coverage_at_rank": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "fusion:given": {
+     "label": "PRE-SPECIFIED (main method)",
+     "top5": [
+      {
+       "arxiv_id": "2307.12226",
+       "title": "Geometry-Aware Adaptation for Pretrained Models",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.50316,
+       "cos_facets": [
+        0.490434,
+        0.473788,
+        0.470306
+       ]
+      },
+      {
+       "arxiv_id": "2307.04033",
+       "title": "Probabilistic Test-Time Generalization by Variational Neighbor-Labeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.528405,
+       "cos_facets": [
+        0.363983,
+        0.397184,
+        0.405146
+       ]
+      },
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      },
+      {
+       "arxiv_id": "2003.12060",
+       "title": "Negative Margin Matters: Understanding Margin in Few-shot Classification",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.380719,
+       "cos_facets": [
+        0.646219,
+        0.543934,
+        0.346731
+       ]
+      },
+      {
+       "arxiv_id": "2301.06013",
+       "title": "Rethinking Precision of Pseudo Label: Test-Time Adaptation via Complementary Learning",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.503427,
+       "cos_facets": [
+        0.379669,
+        0.418358,
+        0.360431
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.6548086577531307,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.5249116626780554
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0,
+      1.0
+     ]
+    },
+    "xquad:given": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2307.12226",
+       "title": "Geometry-Aware Adaptation for Pretrained Models",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.50316,
+       "cos_facets": [
+        0.490434,
+        0.473788,
+        0.470306
+       ]
+      },
+      {
+       "arxiv_id": "2307.04033",
+       "title": "Probabilistic Test-Time Generalization by Variational Neighbor-Labeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.528405,
+       "cos_facets": [
+        0.363983,
+        0.397184,
+        0.405146
+       ]
+      },
+      {
+       "arxiv_id": "2301.06013",
+       "title": "Rethinking Precision of Pseudo Label: Test-Time Adaptation via Complementary Learning",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.503427,
+       "cos_facets": [
+        0.379669,
+        0.418358,
+        0.360431
+       ]
+      },
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      },
+      {
+       "arxiv_id": "2003.12060",
+       "title": "Negative Margin Matters: Understanding Margin in Few-shot Classification",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.380719,
+       "cos_facets": [
+        0.646219,
+        0.543934,
+        0.346731
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.6164336326286644,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.49338767200235767
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0
+     ]
+    },
+    "mmr:query": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2307.04033",
+       "title": "Probabilistic Test-Time Generalization by Variational Neighbor-Labeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.528405,
+       "cos_facets": [
+        0.363983,
+        0.397184,
+        0.405146
+       ]
+      },
+      {
+       "arxiv_id": "2309.04626",
+       "title": "Perceptual adjustment queries and an inverted measurement paradigm for low-rank metric learning",
+       "grades": [
+        0,
+        1,
+        0
+       ],
+       "cos_query": 0.357867,
+       "cos_facets": [
+        0.2654,
+        0.596004,
+        0.316384
+       ]
+      },
+      {
+       "arxiv_id": "1808.02474",
+       "title": "Multi-Label Zero-Shot Learning with Transfer-Aware Label Embedding Projection",
+       "grades": [
+        1,
+        1,
+        2
+       ],
+       "cos_query": 0.450623,
+       "cos_facets": [
+        0.561618,
+        0.422541,
+        0.389612
+       ]
+      },
+      {
+       "arxiv_id": "2306.03288",
+       "title": "Deep Learning From Crowdsourced Labels: Coupled Cross-entropy Minimization, Identifiability, and Regularization",
+       "grades": [
+        1,
+        0,
+        0
+       ],
+       "cos_query": 0.463246,
+       "cos_facets": [
+        0.34292,
+        0.332452,
+        0.302281
+       ]
+      },
+      {
+       "arxiv_id": "2308.00199",
+       "title": "CBCL-PR: A Cognitively Inspired Model for Class-Incremental Learning in Robotics",
+       "grades": [
+        2,
+        1,
+        1
+       ],
+       "cos_query": 0.351766,
+       "cos_facets": [
+        0.410951,
+        0.328348,
+        0.489315
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.4808124874377669,
+      "s_recall": 0.6666666666666666,
+      "alpha_ndcg": 0.2097858101277351
+     },
+     "coverage_at_rank": [
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.6666666666666666
+     ]
+    }
+   },
+   "xquad_trace": [
+    {
+     "step": 1,
+     "selected": "2307.12226",
+     "grades": [
+      1,
+      1,
+      2
+     ],
+     "score": 0.4907,
+     "runner_up": "2307.04033",
+     "runner_up_score": 0.4586,
+     "runner_up_grades": [
+      0,
+      0,
+      0
+     ],
+     "estimated_coverage_after": [
+      0.49,
+      0.474,
+      0.47
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 2,
+     "selected": "2307.04033",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": 0.3657,
+     "runner_up": "2301.06013",
+     "runner_up_score": 0.3525,
+     "runner_up_grades": [
+      0,
+      0,
+      0
+     ],
+     "estimated_coverage_after": [
+      0.49,
+      0.474,
+      0.47
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 3,
+     "selected": "2301.06013",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": 0.3525,
+     "runner_up": "1808.02474",
+     "runner_up_score": 0.3445,
+     "runner_up_grades": [
+      1,
+      1,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.49,
+      0.474,
+      0.47
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 4,
+     "selected": "1808.02474",
+     "grades": [
+      1,
+      1,
+      2
+     ],
+     "score": 0.3445,
+     "runner_up": "2003.12060",
+     "runner_up_score": 0.3236,
+     "runner_up_grades": [
+      2,
+      2,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.562,
+      0.474,
+      0.47
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 5,
+     "selected": "2003.12060",
+     "grades": [
+      2,
+      2,
+      2
+     ],
+     "score": 0.3159,
+     "runner_up": "2306.03288",
+     "runner_up_score": 0.3125,
+     "runner_up_grades": [
+      1,
+      0,
+      0
+     ],
+     "estimated_coverage_after": [
+      0.646,
+      0.544,
+      0.47
+     ],
+     "actual_grade2_facets_after": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mmr_trace": [
+    {
+     "step": 1,
+     "selected": "2307.04033",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": 0.2642,
+     "max_sim_to_selected": 0.0,
+     "most_similar_selected": null
+    },
+    {
+     "step": 2,
+     "selected": "2309.04626",
+     "grades": [
+      0,
+      1,
+      0
+     ],
+     "score": 0.0135,
+     "max_sim_to_selected": 0.331,
+     "most_similar_selected": "2307.04033"
+    },
+    {
+     "step": 3,
+     "selected": "1808.02474",
+     "grades": [
+      1,
+      1,
+      2
+     ],
+     "score": -0.0056,
+     "max_sim_to_selected": 0.462,
+     "most_similar_selected": "2307.04033"
+    },
+    {
+     "step": 4,
+     "selected": "2306.03288",
+     "grades": [
+      1,
+      0,
+      0
+     ],
+     "score": -0.0125,
+     "max_sim_to_selected": 0.488,
+     "most_similar_selected": "2307.04033"
+    },
+    {
+     "step": 5,
+     "selected": "2308.00199",
+     "grades": [
+      2,
+      1,
+      1
+     ],
+     "score": -0.0267,
+     "max_sim_to_selected": 0.405,
+     "most_similar_selected": "1808.02474"
+    }
+   ]
+  },
+  "Q6": {
+   "query": "How can gender bias in NLP be reduced?",
+   "purpose": "Gender bias in NLP: semantic similarity vs. genuine facet coverage",
+   "facets": [
+    "Gender bias identification and measurement",
+    "Embedding debiasing algorithms",
+    "Evaluation of bias mitigation effectiveness"
+   ],
+   "entropy": {
+    "n_judged": 10,
+    "grade2_counts": [
+     8,
+     3,
+     5
+    ],
+    "grade2_distribution": [
+     0.5,
+     0.1875,
+     0.3125
+    ],
+    "total_grade2": 16,
+    "coverable_facets": 3,
+    "papers_with_any_grade2": 8,
+    "entropy": 1.4772170014624826,
+    "normalized_entropy": 0.9320201587042914,
+    "sensitivity_grade_ge1_counts": [
+     9,
+     7,
+     8
+    ],
+    "sensitivity_entropy": 1.5774287729134877,
+    "sensitivity_normalized_entropy": 0.9952467469708334
+   },
+   "methods": {
+    "bm25:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2009.05021",
+       "title": "Investigating Gender Bias in BERT",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.680116,
+       "cos_facets": [
+        0.525418,
+        0.383047,
+        0.303574
+       ]
+      },
+      {
+       "arxiv_id": "2101.09688",
+       "title": "Stereotype and Skew: Quantifying Gender Bias in Pre-trained and Fine-tuned Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.694515,
+       "cos_facets": [
+        0.508253,
+        0.381648,
+        0.335811
+       ]
+      },
+      {
+       "arxiv_id": "2005.00614",
+       "title": "Multi-Dimensional Gender Bias Classification",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.690651,
+       "cos_facets": [
+        0.568963,
+        0.425771,
+        0.355917
+       ]
+      },
+      {
+       "arxiv_id": "1905.11684",
+       "title": "On Measuring Gender Bias in Translation of Gender-neutral Pronouns",
+       "grades": [
+        2,
+        0,
+        0
+       ],
+       "cos_query": 0.660243,
+       "cos_facets": [
+        0.595417,
+        0.352867,
+        0.410254
+       ]
+      },
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.8562838211045651
+     },
+     "coverage_at_rank": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "dense:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      },
+      {
+       "arxiv_id": "2403.14409",
+       "title": "Locating and Mitigating Gender Bias in Large Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.714242,
+       "cos_facets": [
+        0.558047,
+        0.380025,
+        0.423121
+       ]
+      },
+      {
+       "arxiv_id": "2101.09688",
+       "title": "Stereotype and Skew: Quantifying Gender Bias in Pre-trained and Fine-tuned Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.694515,
+       "cos_facets": [
+        0.508253,
+        0.381648,
+        0.335811
+       ]
+      },
+      {
+       "arxiv_id": "2005.00614",
+       "title": "Multi-Dimensional Gender Bias Classification",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.690651,
+       "cos_facets": [
+        0.568963,
+        0.425771,
+        0.355917
+       ]
+      },
+      {
+       "arxiv_id": "2009.05021",
+       "title": "Investigating Gender Bias in BERT",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.680116,
+       "cos_facets": [
+        0.525418,
+        0.383047,
+        0.303574
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.6438916319821799
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0
+     ]
+    },
+    "dense:query+facets": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      },
+      {
+       "arxiv_id": "2005.00614",
+       "title": "Multi-Dimensional Gender Bias Classification",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.690651,
+       "cos_facets": [
+        0.568963,
+        0.425771,
+        0.355917
+       ]
+      },
+      {
+       "arxiv_id": "2403.14409",
+       "title": "Locating and Mitigating Gender Bias in Large Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.714242,
+       "cos_facets": [
+        0.558047,
+        0.380025,
+        0.423121
+       ]
+      },
+      {
+       "arxiv_id": "2009.05021",
+       "title": "Investigating Gender Bias in BERT",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.680116,
+       "cos_facets": [
+        0.525418,
+        0.383047,
+        0.303574
+       ]
+      },
+      {
+       "arxiv_id": "1905.11684",
+       "title": "On Measuring Gender Bias in Translation of Gender-neutral Pronouns",
+       "grades": [
+        2,
+        0,
+        0
+       ],
+       "cos_query": 0.660243,
+       "cos_facets": [
+        0.595417,
+        0.352867,
+        0.410254
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.5950954709314159
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.6666666666666666,
+      1.0,
+      1.0
+     ]
+    },
+    "fusion:given": {
+     "label": "PRE-SPECIFIED (main method)",
+     "top5": [
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      },
+      {
+       "arxiv_id": "2403.14409",
+       "title": "Locating and Mitigating Gender Bias in Large Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.714242,
+       "cos_facets": [
+        0.558047,
+        0.380025,
+        0.423121
+       ]
+      },
+      {
+       "arxiv_id": "2005.00614",
+       "title": "Multi-Dimensional Gender Bias Classification",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.690651,
+       "cos_facets": [
+        0.568963,
+        0.425771,
+        0.355917
+       ]
+      },
+      {
+       "arxiv_id": "1905.11684",
+       "title": "On Measuring Gender Bias in Translation of Gender-neutral Pronouns",
+       "grades": [
+        2,
+        0,
+        0
+       ],
+       "cos_query": 0.660243,
+       "cos_facets": [
+        0.595417,
+        0.352867,
+        0.410254
+       ]
+      },
+      {
+       "arxiv_id": "2101.09688",
+       "title": "Stereotype and Skew: Quantifying Gender Bias in Pre-trained and Fine-tuned Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.694515,
+       "cos_facets": [
+        0.508253,
+        0.381648,
+        0.335811
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 0.6666666666666666,
+      "alpha_ndcg": 0.5232552921488871
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666
+     ]
+    },
+    "xquad:given": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      },
+      {
+       "arxiv_id": "2403.14409",
+       "title": "Locating and Mitigating Gender Bias in Large Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.714242,
+       "cos_facets": [
+        0.558047,
+        0.380025,
+        0.423121
+       ]
+      },
+      {
+       "arxiv_id": "2005.00614",
+       "title": "Multi-Dimensional Gender Bias Classification",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.690651,
+       "cos_facets": [
+        0.568963,
+        0.425771,
+        0.355917
+       ]
+      },
+      {
+       "arxiv_id": "2101.09688",
+       "title": "Stereotype and Skew: Quantifying Gender Bias in Pre-trained and Fine-tuned Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.694515,
+       "cos_facets": [
+        0.508253,
+        0.381648,
+        0.335811
+       ]
+      },
+      {
+       "arxiv_id": "1905.11684",
+       "title": "On Measuring Gender Bias in Translation of Gender-neutral Pronouns",
+       "grades": [
+        2,
+        0,
+        0
+       ],
+       "cos_query": 0.660243,
+       "cos_facets": [
+        0.595417,
+        0.352867,
+        0.410254
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 0.6666666666666666,
+      "alpha_ndcg": 0.5281491537041757
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666
+     ]
+    },
+    "mmr:query": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2005.06898",
+       "title": "Mitigating Gender Bias in Machine Learning Data Sets",
+       "grades": [
+        2,
+        1,
+        0
+       ],
+       "cos_query": 0.722566,
+       "cos_facets": [
+        0.599406,
+        0.413631,
+        0.400197
+       ]
+      },
+      {
+       "arxiv_id": "2101.09688",
+       "title": "Stereotype and Skew: Quantifying Gender Bias in Pre-trained and Fine-tuned Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.694515,
+       "cos_facets": [
+        0.508253,
+        0.381648,
+        0.335811
+       ]
+      },
+      {
+       "arxiv_id": "1905.11684",
+       "title": "On Measuring Gender Bias in Translation of Gender-neutral Pronouns",
+       "grades": [
+        2,
+        0,
+        0
+       ],
+       "cos_query": 0.660243,
+       "cos_facets": [
+        0.595417,
+        0.352867,
+        0.410254
+       ]
+      },
+      {
+       "arxiv_id": "2403.14409",
+       "title": "Locating and Mitigating Gender Bias in Large Language Models",
+       "grades": [
+        2,
+        1,
+        2
+       ],
+       "cos_query": 0.714242,
+       "cos_facets": [
+        0.558047,
+        0.380025,
+        0.423121
+       ]
+      },
+      {
+       "arxiv_id": "1909.06092",
+       "title": "A General Framework for Implicit and Explicit Debiasing of Distributional Word Vector Spaces",
+       "grades": [
+        2,
+        2,
+        2
+       ],
+       "cos_query": 0.60671,
+       "cos_facets": [
+        0.462211,
+        0.587945,
+        0.414857
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 1.0,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.6361501830913163
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0
+     ]
+    }
+   },
+   "xquad_trace": [
+    {
+     "step": 1,
+     "selected": "2005.06898",
+     "grades": [
+      2,
+      1,
+      0
+     ],
+     "score": 0.5968,
+     "runner_up": "2403.14409",
+     "runner_up_score": 0.584,
+     "runner_up_grades": [
+      2,
+      1,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.599,
+      0.414,
+      0.4
+     ],
+     "actual_grade2_facets_after": [
+      1
+     ]
+    },
+    {
+     "step": 2,
+     "selected": "2403.14409",
+     "grades": [
+      2,
+      1,
+      2
+     ],
+     "score": 0.4738,
+     "runner_up": "2005.00614",
+     "runner_up_score": 0.4605,
+     "runner_up_grades": [
+      2,
+      0,
+      1
+     ],
+     "estimated_coverage_after": [
+      0.599,
+      0.414,
+      0.423
+     ],
+     "actual_grade2_facets_after": [
+      1,
+      3
+     ]
+    },
+    {
+     "step": 3,
+     "selected": "2005.00614",
+     "grades": [
+      2,
+      0,
+      1
+     ],
+     "score": 0.4591,
+     "runner_up": "2101.09688",
+     "runner_up_score": 0.4508,
+     "runner_up_grades": [
+      2,
+      1,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.599,
+      0.426,
+      0.423
+     ],
+     "actual_grade2_facets_after": [
+      1,
+      3
+     ]
+    },
+    {
+     "step": 4,
+     "selected": "2101.09688",
+     "grades": [
+      2,
+      1,
+      2
+     ],
+     "score": 0.45,
+     "runner_up": "1905.11684",
+     "runner_up_score": 0.4431,
+     "runner_up_grades": [
+      2,
+      0,
+      0
+     ],
+     "estimated_coverage_after": [
+      0.599,
+      0.426,
+      0.423
+     ],
+     "actual_grade2_facets_after": [
+      1,
+      3
+     ]
+    },
+    {
+     "step": 5,
+     "selected": "1905.11684",
+     "grades": [
+      2,
+      0,
+      0
+     ],
+     "score": 0.4431,
+     "runner_up": "2009.05021",
+     "runner_up_score": 0.441,
+     "runner_up_grades": [
+      2,
+      2,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.599,
+      0.426,
+      0.423
+     ],
+     "actual_grade2_facets_after": [
+      1,
+      3
+     ]
+    }
+   ],
+   "mmr_trace": [
+    {
+     "step": 1,
+     "selected": "2005.06898",
+     "grades": [
+      2,
+      1,
+      0
+     ],
+     "score": 0.3613,
+     "max_sim_to_selected": 0.0,
+     "most_similar_selected": null
+    },
+    {
+     "step": 2,
+     "selected": "2101.09688",
+     "grades": [
+      2,
+      1,
+      2
+     ],
+     "score": -0.0053,
+     "max_sim_to_selected": 0.705,
+     "most_similar_selected": "2005.06898"
+    },
+    {
+     "step": 3,
+     "selected": "1905.11684",
+     "grades": [
+      2,
+      0,
+      0
+     ],
+     "score": -0.0279,
+     "max_sim_to_selected": 0.716,
+     "most_similar_selected": "2005.06898"
+    },
+    {
+     "step": 4,
+     "selected": "2403.14409",
+     "grades": [
+      2,
+      1,
+      2
+     ],
+     "score": -0.0387,
+     "max_sim_to_selected": 0.792,
+     "most_similar_selected": "2101.09688"
+    },
+    {
+     "step": 5,
+     "selected": "1909.06092",
+     "grades": [
+      2,
+      2,
+      2
+     ],
+     "score": -0.0472,
+     "max_sim_to_selected": 0.701,
+     "most_similar_selected": "2403.14409"
+    }
+   ]
+  },
+  "Q2": {
+   "query": "How can RAG systems be improved?",
+   "purpose": "RAG improvement: why coverage-aware reranking loses S-recall against static fusion",
+   "facets": [
+    "Retrieval and integration of external knowledge into generation",
+    "Detection and correction of unreliable retrieved evidence",
+    "Evaluation and diagnosis of RAG system quality"
+   ],
+   "entropy": {
+    "n_judged": 10,
+    "grade2_counts": [
+     2,
+     1,
+     3
+    ],
+    "grade2_distribution": [
+     0.3333,
+     0.1667,
+     0.5
+    ],
+    "total_grade2": 6,
+    "coverable_facets": 3,
+    "papers_with_any_grade2": 5,
+    "entropy": 1.4591479170272448,
+    "normalized_entropy": 0.9206198357143051,
+    "sensitivity_grade_ge1_counts": [
+     7,
+     2,
+     5
+    ],
+    "sensitivity_entropy": 1.4315602842833155,
+    "sensitivity_normalized_entropy": 0.9032139773855579
+   },
+   "methods": {
+    "bm25:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2410.09584",
+       "title": "Toward General Instruction-Following Alignment for Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.198841,
+       "cos_facets": [
+        0.417712,
+        0.165348,
+        0.131387
+       ]
+      },
+      {
+       "arxiv_id": "2504.08256",
+       "title": "RAG-VR: Leveraging Retrieval-Augmented Generation for 3D Question Answering in VR Environments",
+       "grades": [
+        2,
+        2,
+        0
+       ],
+       "cos_query": 0.083215,
+       "cos_facets": [
+        0.416541,
+        0.13046,
+        -0.001494
+       ]
+      },
+      {
+       "arxiv_id": "2408.08067",
+       "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.283224,
+       "cos_facets": [
+        0.572578,
+        0.277291,
+        0.229608
+       ]
+      },
+      {
+       "arxiv_id": "2508.08610",
+       "title": "Optimizing Retrieval-Augmented Generation (RAG) for Colloquial Cantonese: A LoRA-Based Systematic Review",
+       "grades": [
+        1,
+        0,
+        1
+       ],
+       "cos_query": 0.229401,
+       "cos_facets": [
+        0.357365,
+        0.169722,
+        0.142115
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.934397461243829,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.7588939108646757
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "dense:query": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2408.08067",
+       "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.283224,
+       "cos_facets": [
+        0.572578,
+        0.277291,
+        0.229608
+       ]
+      },
+      {
+       "arxiv_id": "2508.08610",
+       "title": "Optimizing Retrieval-Augmented Generation (RAG) for Colloquial Cantonese: A LoRA-Based Systematic Review",
+       "grades": [
+        1,
+        0,
+        1
+       ],
+       "cos_query": 0.229401,
+       "cos_facets": [
+        0.357365,
+        0.169722,
+        0.142115
+       ]
+      },
+      {
+       "arxiv_id": "2410.09584",
+       "title": "Toward General Instruction-Following Alignment for Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.198841,
+       "cos_facets": [
+        0.417712,
+        0.165348,
+        0.131387
+       ]
+      },
+      {
+       "arxiv_id": "2308.06138",
+       "title": "Application of Artificial Neural Networks for Investigation of Pressure Filtration Performance, a Zinc Leaching Filter Cake Moisture Modeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.179731,
+       "cos_facets": [
+        -0.018288,
+        0.028666,
+        0.298048
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.7840048711692542,
+      "s_recall": 0.3333333333333333,
+      "alpha_ndcg": 0.44570697784386387
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    },
+    "dense:query+facets": {
+     "label": "PRE-SPECIFIED",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2408.08067",
+       "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.283224,
+       "cos_facets": [
+        0.572578,
+        0.277291,
+        0.229608
+       ]
+      },
+      {
+       "arxiv_id": "2307.02377",
+       "title": "Fraunhofer SIT at CheckThat! 2023: Tackling Classification Uncertainty Using Model Souping on the Example of Check-Worthiness Classification",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.153731,
+       "cos_facets": [
+        0.197159,
+        0.484045,
+        0.1273
+       ]
+      },
+      {
+       "arxiv_id": "2501.02842",
+       "title": "Foundations of GenIR",
+       "grades": [
+        1,
+        0,
+        0
+       ],
+       "cos_query": 0.152061,
+       "cos_facets": [
+        0.57785,
+        0.282723,
+        0.007708
+       ]
+      },
+      {
+       "arxiv_id": "2509.11687",
+       "title": "A Dynamic Knowledge Update-Driven Model with Large Language Models for Fake News Detection",
+       "grades": [
+        1,
+        1,
+        0
+       ],
+       "cos_query": 0.033821,
+       "cos_facets": [
+        0.299182,
+        0.490286,
+        -0.020903
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.6917831836856678,
+      "s_recall": 0.3333333333333333,
+      "alpha_ndcg": 0.4119864102571225
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    },
+    "fusion:given": {
+     "label": "PRE-SPECIFIED (main method)",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2408.08067",
+       "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.283224,
+       "cos_facets": [
+        0.572578,
+        0.277291,
+        0.229608
+       ]
+      },
+      {
+       "arxiv_id": "2508.08610",
+       "title": "Optimizing Retrieval-Augmented Generation (RAG) for Colloquial Cantonese: A LoRA-Based Systematic Review",
+       "grades": [
+        1,
+        0,
+        1
+       ],
+       "cos_query": 0.229401,
+       "cos_facets": [
+        0.357365,
+        0.169722,
+        0.142115
+       ]
+      },
+      {
+       "arxiv_id": "2501.02842",
+       "title": "Foundations of GenIR",
+       "grades": [
+        1,
+        0,
+        0
+       ],
+       "cos_query": 0.152061,
+       "cos_facets": [
+        0.57785,
+        0.282723,
+        0.007708
+       ]
+      },
+      {
+       "arxiv_id": "2407.01219",
+       "title": "Searching for Best Practices in Retrieval-Augmented Generation",
+       "grades": [
+        2,
+        0,
+        1
+       ],
+       "cos_query": 0.178412,
+       "cos_facets": [
+        0.541649,
+        0.202719,
+        0.041994
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.8421757737602428,
+      "s_recall": 0.6666666666666666,
+      "alpha_ndcg": 0.5331436544853999
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.6666666666666666
+     ]
+    },
+    "xquad:given": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2408.08067",
+       "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.283224,
+       "cos_facets": [
+        0.572578,
+        0.277291,
+        0.229608
+       ]
+      },
+      {
+       "arxiv_id": "2508.08610",
+       "title": "Optimizing Retrieval-Augmented Generation (RAG) for Colloquial Cantonese: A LoRA-Based Systematic Review",
+       "grades": [
+        1,
+        0,
+        1
+       ],
+       "cos_query": 0.229401,
+       "cos_facets": [
+        0.357365,
+        0.169722,
+        0.142115
+       ]
+      },
+      {
+       "arxiv_id": "2410.09584",
+       "title": "Toward General Instruction-Following Alignment for Retrieval-Augmented Generation",
+       "grades": [
+        1,
+        0,
+        2
+       ],
+       "cos_query": 0.198841,
+       "cos_facets": [
+        0.417712,
+        0.165348,
+        0.131387
+       ]
+      },
+      {
+       "arxiv_id": "2307.02377",
+       "title": "Fraunhofer SIT at CheckThat! 2023: Tackling Classification Uncertainty Using Model Souping on the Example of Check-Worthiness Classification",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.153731,
+       "cos_facets": [
+        0.197159,
+        0.484045,
+        0.1273
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.7840048711692542,
+      "s_recall": 0.3333333333333333,
+      "alpha_ndcg": 0.44570697784386387
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    },
+    "mmr:query": {
+     "label": "EXPLORATORY",
+     "top5": [
+      {
+       "arxiv_id": "2504.20119",
+       "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+       "grades": [
+        0,
+        0,
+        2
+       ],
+       "cos_query": 0.294715,
+       "cos_facets": [
+        0.504299,
+        0.387233,
+        0.248854
+       ]
+      },
+      {
+       "arxiv_id": "2308.06138",
+       "title": "Application of Artificial Neural Networks for Investigation of Pressure Filtration Performance, a Zinc Leaching Filter Cake Moisture Modeling",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.179731,
+       "cos_facets": [
+        -0.018288,
+        0.028666,
+        0.298048
+       ]
+      },
+      {
+       "arxiv_id": "2307.02377",
+       "title": "Fraunhofer SIT at CheckThat! 2023: Tackling Classification Uncertainty Using Model Souping on the Example of Check-Worthiness Classification",
+       "grades": [
+        0,
+        0,
+        0
+       ],
+       "cos_query": 0.153731,
+       "cos_facets": [
+        0.197159,
+        0.484045,
+        0.1273
+       ]
+      },
+      {
+       "arxiv_id": "2508.08610",
+       "title": "Optimizing Retrieval-Augmented Generation (RAG) for Colloquial Cantonese: A LoRA-Based Systematic Review",
+       "grades": [
+        1,
+        0,
+        1
+       ],
+       "cos_query": 0.229401,
+       "cos_facets": [
+        0.357365,
+        0.169722,
+        0.142115
+       ]
+      },
+      {
+       "arxiv_id": "2504.08256",
+       "title": "RAG-VR: Leveraging Retrieval-Augmented Generation for 3D Question Answering in VR Environments",
+       "grades": [
+        2,
+        2,
+        0
+       ],
+       "cos_query": 0.083215,
+       "cos_facets": [
+        0.416541,
+        0.13046,
+        -0.001494
+       ]
+      }
+     ],
+     "metrics": {
+      "ndcg": 0.5433994577073111,
+      "s_recall": 1.0,
+      "alpha_ndcg": 0.5555014214773666
+     },
+     "coverage_at_rank": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0
+     ]
+    }
+   },
+   "xquad_trace": [
+    {
+     "step": 1,
+     "selected": "2504.20119",
+     "grades": [
+      0,
+      0,
+      2
+     ],
+     "score": 0.3374,
+     "runner_up": "2408.08067",
+     "runner_up_score": 0.3215,
+     "runner_up_grades": [
+      1,
+      0,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.504,
+      0.387,
+      0.249
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 2,
+     "selected": "2408.08067",
+     "grades": [
+      1,
+      0,
+      2
+     ],
+     "score": 0.246,
+     "runner_up": "2508.08610",
+     "runner_up_score": 0.1793,
+     "runner_up_grades": [
+      1,
+      0,
+      1
+     ],
+     "estimated_coverage_after": [
+      0.573,
+      0.387,
+      0.249
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 3,
+     "selected": "2508.08610",
+     "grades": [
+      1,
+      0,
+      1
+     ],
+     "score": 0.1753,
+     "runner_up": "2410.09584",
+     "runner_up_score": 0.1625,
+     "runner_up_grades": [
+      1,
+      0,
+      2
+     ],
+     "estimated_coverage_after": [
+      0.573,
+      0.387,
+      0.249
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 4,
+     "selected": "2410.09584",
+     "grades": [
+      1,
+      0,
+      2
+     ],
+     "score": 0.1625,
+     "runner_up": "2307.02377",
+     "runner_up_score": 0.1563,
+     "runner_up_grades": [
+      0,
+      0,
+      0
+     ],
+     "estimated_coverage_after": [
+      0.573,
+      0.387,
+      0.249
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    },
+    {
+     "step": 5,
+     "selected": "2307.02377",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": 0.1563,
+     "runner_up": "2407.01219",
+     "runner_up_score": 0.1538,
+     "runner_up_grades": [
+      2,
+      0,
+      1
+     ],
+     "estimated_coverage_after": [
+      0.573,
+      0.484,
+      0.249
+     ],
+     "actual_grade2_facets_after": [
+      3
+     ]
+    }
+   ],
+   "mmr_trace": [
+    {
+     "step": 1,
+     "selected": "2504.20119",
+     "grades": [
+      0,
+      0,
+      2
+     ],
+     "score": 0.1474,
+     "max_sim_to_selected": 0.0,
+     "most_similar_selected": null
+    },
+    {
+     "step": 2,
+     "selected": "2308.06138",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": 0.0204,
+     "max_sim_to_selected": 0.139,
+     "most_similar_selected": "2504.20119"
+    },
+    {
+     "step": 3,
+     "selected": "2307.02377",
+     "grades": [
+      0,
+      0,
+      0
+     ],
+     "score": -0.1099,
+     "max_sim_to_selected": 0.373,
+     "most_similar_selected": "2504.20119"
+    },
+    {
+     "step": 4,
+     "selected": "2508.08610",
+     "grades": [
+      1,
+      0,
+      1
+     ],
+     "score": -0.1579,
+     "max_sim_to_selected": 0.545,
+     "most_similar_selected": "2504.20119"
+    },
+    {
+     "step": 5,
+     "selected": "2504.08256",
+     "grades": [
+      2,
+      2,
+      0
+     ],
+     "score": -0.2029,
+     "max_sim_to_selected": 0.489,
+     "most_similar_selected": "2508.08610"
+    }
+   ]
+  }
+ }
+}

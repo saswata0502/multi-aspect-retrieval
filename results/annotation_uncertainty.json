@@ -1,0 +1,226 @@
+{
+ "status": "Descriptive; frozen judgments unchanged. 'uncertain' is one flag per paper (not per facet).",
+ "n_rows": 100,
+ "n_uncertain": 22,
+ "per_query": {
+  "Q1": 4,
+  "Q2": 2,
+  "Q3": 2,
+  "Q4": 1,
+  "Q5": 2,
+  "Q6": 3,
+  "Q7": 1,
+  "Q8": 3,
+  "Q9": 2,
+  "Q10": 2
+ },
+ "max_grade_of_uncertain_rows": {
+  "1": 8,
+  "2": 14
+ },
+ "facet_grades_in_uncertain_rows": {
+  "0": 13,
+  "1": 28,
+  "2": 25
+ },
+ "uncertain_rows": [
+  {
+   "qid": "Q1",
+   "arxiv_id": "2404.06809",
+   "grades": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "qid": "Q1",
+   "arxiv_id": "2607.10626",
+   "grades": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "qid": "Q1",
+   "arxiv_id": "2407.01219",
+   "grades": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "qid": "Q1",
+   "arxiv_id": "2310.19347",
+   "grades": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "qid": "Q2",
+   "arxiv_id": "2407.01219",
+   "grades": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "qid": "Q2",
+   "arxiv_id": "2504.08256",
+   "grades": [
+    2,
+    2,
+    0
+   ]
+  },
+  {
+   "qid": "Q3",
+   "arxiv_id": "2312.07252",
+   "grades": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "qid": "Q3",
+   "arxiv_id": "2610.31015",
+   "grades": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "qid": "Q4",
+   "arxiv_id": "2305.17438",
+   "grades": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "qid": "Q5",
+   "arxiv_id": "2308.00199",
+   "grades": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "qid": "Q5",
+   "arxiv_id": "2306.03288",
+   "grades": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "qid": "Q6",
+   "arxiv_id": "1909.06092",
+   "grades": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "qid": "Q6",
+   "arxiv_id": "2506.10922",
+   "grades": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "qid": "Q6",
+   "arxiv_id": "2005.06898",
+   "grades": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "qid": "Q7",
+   "arxiv_id": "2303.12130",
+   "grades": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "qid": "Q8",
+   "arxiv_id": "2107.05007",
+   "grades": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "qid": "Q8",
+   "arxiv_id": "2306.05726",
+   "grades": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "qid": "Q8",
+   "arxiv_id": "2301.13375",
+   "grades": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "qid": "Q9",
+   "arxiv_id": "2404.07982",
+   "grades": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "qid": "Q9",
+   "arxiv_id": "2507.22581",
+   "grades": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "qid": "Q10",
+   "arxiv_id": "2104.00203",
+   "grades": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "qid": "Q10",
+   "arxiv_id": "2308.13633",
+   "grades": [
+    1,
+    1,
+    0
+   ]
+  }
+ ]
+}

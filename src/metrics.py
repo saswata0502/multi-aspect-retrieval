@@ -7,7 +7,8 @@ Judgments for one query: {arxiv_id: (g1, g2, g3)}, one grade 0/1/2 per facet.
   S-recall@k    fraction of facets covered in the top k; a facet is covered by a document
                 graded >= coverage threshold (2). Denominator = facets that at least one judged
                 document covers (a facet nothing in the pool covers cannot be reached by any
-                ranking, TREC diversity convention). Undefined (None) if no facet is coverable.
+                ranking; our own evaluation design decision, D17). Undefined (None) if no facet
+                is coverable.
   alpha-nDCG@k  binary facet relevance (grade >= threshold); gain at rank r =
                 sum_f rel(d_r, f) * (1 - alpha) ** (#earlier documents relevant to f);
                 discount 1/log2(r + 1); ideal ranking built greedily (ties by arXiv ID).
