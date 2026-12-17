@@ -8,9 +8,9 @@
   "alpha_ndcg_ideal": "greedy",
   "s_recall_denominator": "facets covered by at least one judged document in the query's pool",
   "judged_sheets": [
-   "data/annotation/batch1_judged.csv",
-   "data/annotation/batch2_judged.csv"
-  ]
+   "data/annotation/batch1_judged.csv"
+  ],
+  "judged_sheets_comment": "Primary evaluation set (D18): batch1 only. Until 2026-12-17 this list also named data/annotation/batch2_judged.csv, which does not exist and was skipped; corrected for accuracy (D22), results unchanged."
  },
  "sheets": [
   "data/annotation/batch1_judged.csv"
