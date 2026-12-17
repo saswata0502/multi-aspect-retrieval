@@ -1,0 +1,1025 @@
+{
+ "status": "POST-HOC (D21): prompted by presentation feedback after all experiments; descriptive only",
+ "scope": "judged candidate pool per query (batch1), not the corpus; not ranked-list coverage",
+ "sheets": [
+  "data/annotation/batch1_judged.csv"
+ ],
+ "per_query": {
+  "Q1": {
+   "n_judged": 10,
+   "grade2_counts": [
+    6,
+    1,
+    5
+   ],
+   "grade2_distribution": [
+    0.5,
+    0.0833,
+    0.4167
+   ],
+   "total_grade2": 12,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 7,
+   "entropy": 1.3250112108241772,
+   "normalized_entropy": 0.8359889967247166,
+   "band": "imbalanced",
+   "sensitivity_grade_ge1_counts": [
+    7,
+    4,
+    7
+   ],
+   "sensitivity_entropy": 1.541982284286398,
+   "sensitivity_normalized_entropy": 0.9728825026363701
+  },
+  "Q2": {
+   "n_judged": 10,
+   "grade2_counts": [
+    2,
+    1,
+    3
+   ],
+   "grade2_distribution": [
+    0.3333,
+    0.1667,
+    0.5
+   ],
+   "total_grade2": 6,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 5,
+   "entropy": 1.4591479170272448,
+   "normalized_entropy": 0.9206198357143051,
+   "band": "moderately balanced",
+   "sensitivity_grade_ge1_counts": [
+    7,
+    2,
+    5
+   ],
+   "sensitivity_entropy": 1.4315602842833155,
+   "sensitivity_normalized_entropy": 0.9032139773855579
+  },
+  "Q3": {
+   "n_judged": 10,
+   "grade2_counts": [
+    7,
+    5,
+    7
+   ],
+   "grade2_distribution": [
+    0.3684,
+    0.2632,
+    0.3684
+   ],
+   "total_grade2": 19,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 9,
+   "entropy": 1.568316493272887,
+   "normalized_entropy": 0.989497538622715,
+   "band": "balanced",
+   "sensitivity_grade_ge1_counts": [
+    9,
+    8,
+    8
+   ],
+   "sensitivity_entropy": 1.582683189255492,
+   "sensitivity_normalized_entropy": 0.998561914578656
+  },
+  "Q4": {
+   "n_judged": 10,
+   "grade2_counts": [
+    4,
+    7,
+    5
+   ],
+   "grade2_distribution": [
+    0.25,
+    0.4375,
+    0.3125
+   ],
+   "total_grade2": 16,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 10,
+   "entropy": 1.5461796919474975,
+   "normalized_entropy": 0.9755307720176266,
+   "band": "balanced",
+   "sensitivity_grade_ge1_counts": [
+    9,
+    8,
+    10
+   ],
+   "sensitivity_entropy": 1.579013207279971,
+   "sensitivity_normalized_entropy": 0.9962464137552288
+  },
+  "Q5": {
+   "n_judged": 10,
+   "grade2_counts": [
+    3,
+    2,
+    4
+   ],
+   "grade2_distribution": [
+    0.3333,
+    0.2222,
+    0.4444
+   ],
+   "total_grade2": 9,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 5,
+   "entropy": 1.5304930567574826,
+   "normalized_entropy": 0.9656336071428252,
+   "band": "balanced",
+   "sensitivity_grade_ge1_counts": [
+    7,
+    7,
+    5
+   ],
+   "sensitivity_entropy": 1.568316493272887,
+   "sensitivity_normalized_entropy": 0.989497538622715
+  },
+  "Q6": {
+   "n_judged": 10,
+   "grade2_counts": [
+    8,
+    3,
+    5
+   ],
+   "grade2_distribution": [
+    0.5,
+    0.1875,
+    0.3125
+   ],
+   "total_grade2": 16,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 8,
+   "entropy": 1.4772170014624826,
+   "normalized_entropy": 0.9320201587042914,
+   "band": "moderately balanced",
+   "sensitivity_grade_ge1_counts": [
+    9,
+    7,
+    8
+   ],
+   "sensitivity_entropy": 1.5774287729134877,
+   "sensitivity_normalized_entropy": 0.9952467469708334
+  },
+  "Q7": {
+   "n_judged": 10,
+   "grade2_counts": [
+    3,
+    0,
+    1
+   ],
+   "grade2_distribution": [
+    0.75,
+    0.0,
+    0.25
+   ],
+   "total_grade2": 4,
+   "coverable_facets": 2,
+   "papers_with_any_grade2": 4,
+   "entropy": 0.8112781244591328,
+   "normalized_entropy": 0.5118595071429148,
+   "band": "imbalanced",
+   "sensitivity_grade_ge1_counts": [
+    5,
+    2,
+    5
+   ],
+   "sensitivity_entropy": 1.4833557549816874,
+   "sensitivity_normalized_entropy": 0.9358932809493993
+  },
+  "Q8": {
+   "n_judged": 10,
+   "grade2_counts": [
+    4,
+    6,
+    2
+   ],
+   "grade2_distribution": [
+    0.3333,
+    0.5,
+    0.1667
+   ],
+   "total_grade2": 12,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 6,
+   "entropy": 1.4591479170272448,
+   "normalized_entropy": 0.9206198357143051,
+   "band": "moderately balanced",
+   "sensitivity_grade_ge1_counts": [
+    7,
+    7,
+    7
+   ],
+   "sensitivity_entropy": 1.584962500721156,
+   "sensitivity_normalized_entropy": 1.0
+  },
+  "Q9": {
+   "n_judged": 10,
+   "grade2_counts": [
+    6,
+    5,
+    3
+   ],
+   "grade2_distribution": [
+    0.4286,
+    0.3571,
+    0.2143
+   ],
+   "total_grade2": 14,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 7,
+   "entropy": 1.5306189948485174,
+   "normalized_entropy": 0.965713065231567,
+   "band": "balanced",
+   "sensitivity_grade_ge1_counts": [
+    8,
+    7,
+    5
+   ],
+   "sensitivity_entropy": 1.55887184844536,
+   "sensitivity_normalized_entropy": 0.9835386311891134
+  },
+  "Q10": {
+   "n_judged": 10,
+   "grade2_counts": [
+    3,
+    5,
+    3
+   ],
+   "grade2_distribution": [
+    0.2727,
+    0.4545,
+    0.2727
+   ],
+   "total_grade2": 11,
+   "coverable_facets": 3,
+   "papers_with_any_grade2": 7,
+   "entropy": 1.5394847569315018,
+   "normalized_entropy": 0.9713067383178076,
+   "band": "balanced",
+   "sensitivity_grade_ge1_counts": [
+    5,
+    7,
+    6
+   ],
+   "sensitivity_entropy": 1.5715416718219246,
+   "sensitivity_normalized_entropy": 0.9915323997298832
+  }
+ },
+ "summary": {
+  "mean_entropy": 1.4246895164558169,
+  "mean_normalized_entropy": 0.8988790055333075,
+  "mean_sensitivity_normalized_entropy": 0.9766613405817758,
+  "n_queries_defined": 10,
+  "bands": {
+   "balanced": [
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q9",
+    "Q10"
+   ],
+   "moderately balanced": [
+    "Q2",
+    "Q6",
+    "Q8"
+   ],
+   "imbalanced": [
+    "Q1",
+    "Q7"
+   ]
+  },
+  "most_balanced": "Q3",
+  "least_balanced": "Q7"
+ },
+ "associations": {
+  "normalized_entropy": {
+   "random (expected) | s_recall": {
+    "rho": 0.878,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | s_recall": {
+    "rho": 0.2956,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | s_recall": {
+    "rho": 0.3945,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | s_recall": {
+    "rho": 0.2328,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | s_recall": {
+    "rho": 0.5748,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | s_recall": {
+    "rho": 0.546,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | s_recall": {
+    "rho": 0.2029,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | s_recall": {
+    "rho": -0.3037,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | s_recall": {
+    "rho": -0.0524,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | s_recall": {
+    "rho": 0.2328,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | s_recall": {
+    "rho": -0.3037,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | s_recall": {
+    "rho": -0.6037,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | alpha_ndcg": {
+    "rho": 0.4316,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | alpha_ndcg": {
+    "rho": 0.4438,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | alpha_ndcg": {
+    "rho": 0.0426,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | alpha_ndcg": {
+    "rho": -0.2796,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | alpha_ndcg": {
+    "rho": 0.0243,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | alpha_ndcg": {
+    "rho": 0.0608,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | alpha_ndcg": {
+    "rho": 0.0912,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | alpha_ndcg": {
+    "rho": 0.0912,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | alpha_ndcg": {
+    "rho": -0.0973,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | alpha_ndcg": {
+    "rho": 0.24,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | alpha_ndcg": {
+    "rho": 0.1277,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | alpha_ndcg": {
+    "rho": -0.2675,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | ndcg": {
+    "rho": 0.6942,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | ndcg": {
+    "rho": 0.6711,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | ndcg": {
+    "rho": 0.1111,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | ndcg": {
+    "rho": -0.0259,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | ndcg": {
+    "rho": 0.302,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | ndcg": {
+    "rho": 0.3016,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | ndcg": {
+    "rho": 0.3171,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | ndcg": {
+    "rho": -0.0062,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | ndcg": {
+    "rho": 0.1537,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | ndcg": {
+    "rho": 0.1881,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | ndcg": {
+    "rho": 0.4695,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | ndcg": {
+    "rho": -0.5957,
+    "n": 10,
+    "note": ""
+   }
+  },
+  "total_grade2": {
+   "random (expected) | s_recall": {
+    "rho": 0.9205,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | s_recall": {
+    "rho": 0.4,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | s_recall": {
+    "rho": 0.7688,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | s_recall": {
+    "rho": 0.4087,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | s_recall": {
+    "rho": 0.4409,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | s_recall": {
+    "rho": 0.4726,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | s_recall": {
+    "rho": 0.6783,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | s_recall": {
+    "rho": -0.5918,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | s_recall": {
+    "rho": -0.5777,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | s_recall": {
+    "rho": 0.4087,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | s_recall": {
+    "rho": 0.1938,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | s_recall": {
+    "rho": -0.4801,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | alpha_ndcg": {
+    "rho": 0.811,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | alpha_ndcg": {
+    "rho": 0.6951,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | alpha_ndcg": {
+    "rho": 0.4878,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | alpha_ndcg": {
+    "rho": -0.0549,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | alpha_ndcg": {
+    "rho": 0.1402,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | alpha_ndcg": {
+    "rho": 0.2988,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | alpha_ndcg": {
+    "rho": 0.5854,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | alpha_ndcg": {
+    "rho": -0.4573,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | alpha_ndcg": {
+    "rho": -0.6951,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | alpha_ndcg": {
+    "rho": 0.7099,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | alpha_ndcg": {
+    "rho": 0.6037,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | alpha_ndcg": {
+    "rho": -0.4634,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | ndcg": {
+    "rho": 0.8742,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | ndcg": {
+    "rho": 0.8053,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | ndcg": {
+    "rho": 0.6966,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | ndcg": {
+    "rho": 0.4358,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | ndcg": {
+    "rho": 0.7795,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | ndcg": {
+    "rho": 0.784,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | ndcg": {
+    "rho": 0.8318,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | ndcg": {
+    "rho": -0.3519,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | ndcg": {
+    "rho": -0.5222,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | ndcg": {
+    "rho": 0.6179,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | ndcg": {
+    "rho": 0.8379,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | ndcg": {
+    "rho": -0.4756,
+    "n": 10,
+    "note": ""
+   }
+  },
+  "coverable_facets": {
+   "random (expected) | s_recall": {
+    "rho": 0.5238,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | s_recall": {
+    "rho": 0.4594,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | s_recall": {
+    "rho": 0.3586,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | s_recall": {
+    "rho": -0.1111,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | s_recall": {
+    "rho": 0.6455,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | s_recall": {
+    "rho": 0.4997,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | s_recall": {
+    "rho": 0.6455,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | s_recall": {
+    "rho": -0.5797,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | s_recall": {
+    "rho": 0.0714,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | s_recall": {
+    "rho": -0.1111,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | s_recall": {
+    "rho": 0.0,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | s_recall": {
+    "rho": -0.5238,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | alpha_ndcg": {
+    "rho": 0.2901,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | alpha_ndcg": {
+    "rho": 0.5222,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | alpha_ndcg": {
+    "rho": 0.058,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | alpha_ndcg": {
+    "rho": -0.058,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | alpha_ndcg": {
+    "rho": 0.058,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | alpha_ndcg": {
+    "rho": 0.058,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | alpha_ndcg": {
+    "rho": 0.2901,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | alpha_ndcg": {
+    "rho": -0.2901,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | alpha_ndcg": {
+    "rho": -0.058,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | alpha_ndcg": {
+    "rho": 0.1762,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | alpha_ndcg": {
+    "rho": 0.2901,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | alpha_ndcg": {
+    "rho": -0.4062,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | ndcg": {
+    "rho": 0.5254,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | ndcg": {
+    "rho": 0.5388,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | ndcg": {
+    "rho": 0.2946,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | ndcg": {
+    "rho": 0.3095,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | ndcg": {
+    "rho": 0.4204,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | ndcg": {
+    "rho": 0.4112,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | ndcg": {
+    "rho": 0.4074,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | ndcg": {
+    "rho": -0.2937,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | ndcg": {
+    "rho": -0.1796,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | ndcg": {
+    "rho": 0.3095,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | ndcg": {
+    "rho": 0.5238,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | ndcg": {
+    "rho": -0.2901,
+    "n": 10,
+    "note": ""
+   }
+  },
+  "sensitivity_normalized_entropy": {
+   "random (expected) | s_recall": {
+    "rho": 0.7416,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | s_recall": {
+    "rho": 0.3084,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | s_recall": {
+    "rho": 0.6218,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | s_recall": {
+    "rho": 0.5222,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | s_recall": {
+    "rho": 0.5169,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | s_recall": {
+    "rho": 0.5742,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | s_recall": {
+    "rho": 0.3146,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | s_recall": {
+    "rho": -0.32,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | s_recall": {
+    "rho": -0.3952,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | s_recall": {
+    "rho": 0.5222,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | s_recall": {
+    "rho": -0.1651,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | s_recall": {
+    "rho": -0.2067,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | alpha_ndcg": {
+    "rho": 0.7091,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | alpha_ndcg": {
+    "rho": 0.503,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | alpha_ndcg": {
+    "rho": 0.4303,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | alpha_ndcg": {
+    "rho": 0.1394,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | alpha_ndcg": {
+    "rho": 0.2485,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | alpha_ndcg": {
+    "rho": 0.3939,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | alpha_ndcg": {
+    "rho": 0.4667,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | alpha_ndcg": {
+    "rho": -0.3212,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | alpha_ndcg": {
+    "rho": -0.5273,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | alpha_ndcg": {
+    "rho": 0.7056,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | alpha_ndcg": {
+    "rho": 0.3091,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | alpha_ndcg": {
+    "rho": -0.1879,
+    "n": 10,
+    "note": ""
+   },
+   "random (expected) | ndcg": {
+    "rho": 0.6159,
+    "n": 10,
+    "note": ""
+   },
+   "bm25:query | ndcg": {
+    "rho": 0.3189,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query | ndcg": {
+    "rho": 0.5354,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets | ndcg": {
+    "rho": 0.3556,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given | ndcg": {
+    "rho": 0.5834,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given | ndcg": {
+    "rho": 0.681,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query | ndcg": {
+    "rho": 0.693,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - dense:query | ndcg": {
+    "rho": -0.2025,
+    "n": 10,
+    "note": ""
+   },
+   "fusion:given - dense:query | ndcg": {
+    "rho": -0.3939,
+    "n": 10,
+    "note": ""
+   },
+   "xquad:given - fusion:given | ndcg": {
+    "rho": 0.7176,
+    "n": 10,
+    "note": ""
+   },
+   "mmr:query - fusion:given | ndcg": {
+    "rho": 0.7173,
+    "n": 10,
+    "note": ""
+   },
+   "dense:query+facets - random | ndcg": {
+    "rho": -0.103,
+    "n": 10,
+    "note": ""
+   }
+  }
+ }
+}
