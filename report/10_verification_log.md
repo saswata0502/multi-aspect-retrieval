@@ -47,3 +47,11 @@ The first rerun was slow. The project folder is in iCloud-synced `~/Documents`, 
 - **Changed:** entropy bands removed (normalized entropy reported as a continuous value); the fusion vs concatenation claim reworded; Q2 framed as one observed case; MMR analysis split into observed vs inferred; the S-recall denominator documented as our own design decision instead of being attributed to TREC.
 - **Check:** after regenerating, `results/eval_baselines.*`, `results/eval_exploratory.*`, `results/failure_cases.json` and `results/annotation_uncertainty.json` are byte-identical to before. `results/facet_entropy.json` and `results/case_studies.json` lost only the band fields; `results/ablation.json` changed one label. No numbers changed. Figures were not regenerated because none of their inputs or text changed.
 - **Tests:** 245 passed.
+
+## Final closure check (2026-12-17)
+
+- **Documentation:** annotation process recorded as manual, single annotator, no LLM assistance (owner-confirmed); lack of inter-annotator agreement documented (`07_limitations.md` §10–11); checklist and tracker updated to the owner's confirmation of completion; pending statements removed, with the original PENDING log entry kept as history. The 2026-12-02 / 2026-12-07 date difference is left unexplained.
+- **Full pipeline rerun** (`score_pools`, `doc_similarity`, `evaluate`, `evaluate_exploratory`, `facet_entropy`, `report_analysis`): every tracked file under `data/` and `results/` is byte-identical to the committed version.
+- **Figures:** regenerated; all PNGs byte-identical; PDFs differ only in the embedded `CreationDate`, so the committed files were kept.
+- **Consistency:** the seven methods' means in `README.md` match `results/eval_exploratory.json`; the mean normalized entropy (0.899) matches `results/facet_entropy.json`.
+- **Tests:** 245 passed.

@@ -16,13 +16,8 @@ Each limitation points to the file that supports it.
    - **How well it separates grade-2 papers:** the mean within-query AUC is 0.722, and 7 of 29 facets are below 0.6 (`06_failure_cases.md` §1).
    - **Who is affected:** this weakens static fusion and coverage-aware reranking alike.
    - **Model limits:** the embedding model is general-purpose (all-mpnet-base-v2), not trained for science. 85 of 1,364 abstracts (6.2%) are truncated at 384 tokens (D14).
-10. **The annotation process. PENDING OWNER CONFIRMATION.** The repository records:
-    - `PROJECT_LOG.md` describes batch1 as "manual annotation completed" on 2026-12-02.
-    - The freezing commit (`3cb48cf`) is dated 2026-12-07 and says "verified".
-    - `src/compare_annotations.py` exists to compare against a reference annotation, e.g. model judgments, but no reference annotation or agreement result is in the repository.
-
-    Until the owner confirms it, this report makes no claim about LLM assistance, manual verification, or the reason for the date gap. If an LLM was involved, the final report must say how, and discuss possible bias: grades shaped by the model's reading of the abstracts, and possible agreement with the embedding-based methods' notion of relevance.
-11. **No independent agreement between annotators.** A single annotator judged all 100 pairs (to be confirmed). No inter-annotator agreement was measured, so the reliability of the grades is unknown. That matters especially for the facet boundaries the guidelines flag as hard.
+10. **Single manual annotator.** All 100 judgments were made manually by one person, the project owner, without LLM assistance (confirmed by the owner, 2026-12-17). The annotator also designed the queries, facets and guidelines, so the grades reflect one reading of the facet boundaries. Blind sheets (D16) hid source, rank and score, but not the annotator's own expectations about the topics. The batch1 completion entry in `PROJECT_LOG.md` is dated 2026-12-02 and the freezing commit (`3cb48cf`) 2026-12-07; the record does not explain the gap, and none is offered here.
+11. **No independent inter-annotator agreement.** No second annotator judged any pair, so inter-annotator agreement (e.g., Cohen's κ) could not be measured and the reliability of the grades is unknown. `src/compare_annotations.py` can compute agreement against a second annotation, but none exists. This matters most for the facet boundaries the guidelines flag as hard and for the 22 rows flagged uncertain (item 12).
 12. **Uncertain judgments.** 22 of 100 rows are flagged uncertain: Q1 4, Q2 2, Q3 2, Q4 1, Q5 2, Q6 3, Q7 1, Q8 3, Q9 2, Q10 2 (`results/annotation_uncertainty.md`). The guideline settles doubt by choosing the lower grade, so grades can only be understated. The frozen judgments were not changed, and no sensitivity rerun was done.
 13. **Exploratory and post-hoc analyses.**
     - Coverage-aware reranking and MMR were designed *after* the ablation results (D20).

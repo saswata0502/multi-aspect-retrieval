@@ -34,7 +34,8 @@ Every decision below is logged with its date in `PROJECT_LOG.md` (D1–D21). Lab
 - **Primary evaluation set (D18):** batch1 = the core 10 papers per query = **100 query–paper pairs**, frozen at tag `annotations-batch1-v1`.
   - **Batch2:** the 50 extension pairs are not annotated. They are deferred, not dropped. If annotated later, their results are a disclosed post-hoc secondary analysis.
 - **Uncertainty:** 22 of the 100 rows are flagged uncertain (`results/annotation_uncertainty.md`).
-- **PENDING CONFIRMATION (owner):** the annotation process, including any LLM assistance and the extent of manual review. Also the gap between the completion date logged in `PROJECT_LOG.md` (2026-12-02) and the freezing commit date (2026-12-07). This document makes no claim about either.
+- **Annotation process (confirmed by the project owner, 2026-12-17):** all relevance judgments were made **manually by a single annotator** (the project owner). No LLM was used to generate or assist with the final relevance judgments. No second annotator judged the pairs, so no inter-annotator agreement was measured (`07_limitations.md` §11).
+- **Dates:** The batch1 completion entry in `PROJECT_LOG.md` is dated 2026-12-02 and the freezing commit (`3cb48cf`) 2026-12-07; the record does not explain the gap, and none is offered here.
 
 ## 5. Ranking methods
 

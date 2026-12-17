@@ -46,5 +46,5 @@ independent of file order, and free of any relevance ranking.
 - **Grades:** 0/1/2 per facet, from title and abstract only, following `data/annotation/guide.md` (guidelines v1.2). When torn between grades, the lower grade is chosen and the row flagged `uncertain`.
 - **Evaluated set:** `batch1_judged.csv`, 100 pairs (the core 10 per query), validated with `python -m src.validate_annotations data/annotation/batch1_judged.csv --final`. It is the primary evaluation set (D18). Batch2 (50 extension pairs) is not annotated.
 - **Contents:** 22 rows are flagged uncertain (`results/annotation_uncertainty.md`). 68 of the 100 papers have at least one grade-2 facet. Grade-2 counts per facet and the facet entropy per query are in `results/facet_entropy.md`.
-- **Annotation process:** *pending confirmation by the project owner* (see `PROJECT_LOG.md`, change log 2026-12-17).
+- **Annotation process:** manual relevance judgments by a single annotator (the project owner); no LLM was used to generate or assist with the final judgments (owner-confirmed 2026-12-17). No inter-annotator agreement was measured.
 

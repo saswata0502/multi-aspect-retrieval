@@ -1,6 +1,6 @@
 # Recommended final report outline
 
-The outline maps each section to its source material in `report/` and `results/`. Lengths assume an 8–10 page report; adjust them to the contract's page limit, which is still pending.
+The outline maps each section to its source material in `report/` and `results/`. Lengths assume an 8–10 page report; adjust them to the contract's page limit.
 
 1. **Introduction** (0.5 p)
    - **Problem:** complex research queries have several aspects. A good top 5 should be relevant and cover the facets.
@@ -11,7 +11,7 @@ The outline maps each section to its source material in `report/` and `results/`
    - **Contributions:** a frozen test collection, an exact random baseline, a pre-specified ablation, and a negative exploratory result with a diagnosis.
 2. **Related work** (0.5 p): diversification (MMR, xQuAD, PM2), subtopic metrics (S-recall, α-nDCG), BM25 and sentence embeddings. Sources: `09_references.md`.
 3. **Test collection** (1 p): corpus construction and biases; queries and facets; pooling; blind annotation.
-   - The annotation process statement is **pending owner confirmation**.
+   - Annotation: manual, single annotator, no LLM assistance; no inter-annotator agreement (limitation).
    - Include the 22 uncertain rows.
    - Sources: `02_methodology.md` §1–4, `DATA.md`, `results/annotation_uncertainty.md`.
 4. **Methods** (1 p): the seven rankers, each labeled pre-specified or exploratory, plus the xQuAD-inspired caveat. Source: `02_methodology.md` §5.

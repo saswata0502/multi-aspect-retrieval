@@ -36,13 +36,13 @@ Information-access rules (leakage prevention):
 
 ## Milestone tracker
 
-Summarizes the grade contract; the contract itself is not in the repository. Checklist with evidence: report/01_contract_checklist.md (provisional until the contract is checked).
+Summarizes the grade contract; the contract itself is not in the repository. All requirements confirmed complete by the owner on 2026-12-17. Checklist with evidence: report/01_contract_checklist.md.
 
 | Requirement                                                                            | Grade      | Status                            |
 | -------------------------------------------------------------------------------------- | ---------- | --------------------------------- |
 | Corpus >= 1,000 papers                                                                 | B          | done: corpus-v1, 1,364 docs             |
 | 10 queries x 3 facets                                                                  | B          | done; guidelines v1.2 approved (narratives-v1) |
-| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | done: batch1, 100 pairs (process statement pending owner confirmation) |
+| >= 50 / 75 / 100 annotated pairs                                                       | B / B+ / A | done: batch1, 100 pairs (manual, single annotator, owner-confirmed) |
 | BM25                                                                                   | B          | done                              |
 | nDCG@5, S-recall@5                                                                     | B          | done (+ alpha-nDCG@5, random baseline) |
 | Semantic ranking + BM25 comparison, per-query results                                  | B+         | done: results/eval_*.md, report/03 |
@@ -70,3 +70,4 @@ Summarizes the grade contract; the contract itself is not in the repository. Che
 
 ## Observations for analysis
 - BM25 (Stage 2): Q3 query stem "explain" does not match "explanation" (stem "explan"); generic stem "improv" in 6/10 queries; Q7 keeps low-information tokens "becom", "more". Recorded before any evaluation; preprocessing unchanged.
+- 2026-12-17: Owner confirmations resolving the PENDING entry above: (a) batch1 annotation was entirely manual, by a single annotator (the owner); no LLM was used to generate or assist with the final relevance judgments; no inter-annotator agreement was measured (documented as a limitation). (b) The 2026-12-02 vs 2026-12-07 date difference is left as recorded, without explanation. (c) All requirements of the cumulative A-level grade contract are complete. Documentation updated accordingly; the PENDING entry is kept as a historical record.
