@@ -50,7 +50,7 @@ Arms: A1 = dense:query (query text only); A2 = dense:query+facets (one embedding
 | Q9 | +0.107 | +0.000 | +0.091 |
 | Q10 | +0.119 | +0.000 | +0.326 |
 
-## A3 vs A2: fusion vs concatenation, same words: value of facet STRUCTURE beyond facet text
+## A3 vs A2: fusion vs concatenation, same words: separate facet modelling vs one concatenated text
 
 | Metric | Mean A | Mean B | Δ (A − B) | Relative Δ | W / T / L | Improved | Worsened |
 | --- | ---: | ---: | ---: | ---: | :---: | --- | --- |

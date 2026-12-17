@@ -4,25 +4,25 @@
 
 **What this measures.** How the grade-2 (substantive) judgments of each query's **judged candidate pool** (batch1: 10 papers per query) are spread over its three facets. It does **not** describe the corpus, and it is **not** the facet coverage of a ranked list (that is S-recall@r). A paper graded 2 on several facets counts once for each of them.
 
-**Equal facet weights ≠ balanced facets.** fusion:given and xquad:given weight the three facets equally (1/3 each). That is a modelling choice; the pools themselves are often far from balanced, as the table shows.
+**Equal facet weights ≠ balanced facets.** fusion:given and xquad:given weight the three facets equally (1/3 each). That is a modelling choice about the query; the pools themselves differ in how evenly their substantive relevance is spread, as the table shows. Normalized entropy is reported as a continuous value; no balanced/imbalanced categories are used.
 
 ## Per query (primary: grade 2)
 
-| Query | Grade-2 counts (F1, F2, F3) | Distribution | Total grade-2 | Coverable facets | H (bits) | H / log2 3 | Band | Sensitivity: grade ≥ 1 counts | Sensitivity H / log2 3 |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
-| Q1 | (6, 1, 5) | (0.50, 0.08, 0.42) | 12 | 3 | 1.325 | 0.836 | imbalanced | (7, 4, 7) | 0.973 |
-| Q2 | (2, 1, 3) | (0.33, 0.17, 0.50) | 6 | 3 | 1.459 | 0.921 | moderately balanced | (7, 2, 5) | 0.903 |
-| Q3 | (7, 5, 7) | (0.37, 0.26, 0.37) | 19 | 3 | 1.568 | 0.989 | balanced | (9, 8, 8) | 0.999 |
-| Q4 | (4, 7, 5) | (0.25, 0.44, 0.31) | 16 | 3 | 1.546 | 0.976 | balanced | (9, 8, 10) | 0.996 |
-| Q5 | (3, 2, 4) | (0.33, 0.22, 0.44) | 9 | 3 | 1.530 | 0.966 | balanced | (7, 7, 5) | 0.989 |
-| Q6 | (8, 3, 5) | (0.50, 0.19, 0.31) | 16 | 3 | 1.477 | 0.932 | moderately balanced | (9, 7, 8) | 0.995 |
-| Q7 | (3, 0, 1) | (0.75, 0.00, 0.25) | 4 | 2 | 0.811 | 0.512 | imbalanced | (5, 2, 5) | 0.936 |
-| Q8 | (4, 6, 2) | (0.33, 0.50, 0.17) | 12 | 3 | 1.459 | 0.921 | moderately balanced | (7, 7, 7) | 1.000 |
-| Q9 | (6, 5, 3) | (0.43, 0.36, 0.21) | 14 | 3 | 1.531 | 0.966 | balanced | (8, 7, 5) | 0.984 |
-| Q10 | (3, 5, 3) | (0.27, 0.45, 0.27) | 11 | 3 | 1.539 | 0.971 | balanced | (5, 7, 6) | 0.992 |
+| Query | Grade-2 counts (F1, F2, F3) | Distribution | Total grade-2 | Coverable facets | H (bits) | H / log2 3 | Sensitivity: grade ≥ 1 counts | Sensitivity H / log2 3 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Q1 | (6, 1, 5) | (0.50, 0.08, 0.42) | 12 | 3 | 1.325 | 0.836 | (7, 4, 7) | 0.973 |
+| Q2 | (2, 1, 3) | (0.33, 0.17, 0.50) | 6 | 3 | 1.459 | 0.921 | (7, 2, 5) | 0.903 |
+| Q3 | (7, 5, 7) | (0.37, 0.26, 0.37) | 19 | 3 | 1.568 | 0.989 | (9, 8, 8) | 0.999 |
+| Q4 | (4, 7, 5) | (0.25, 0.44, 0.31) | 16 | 3 | 1.546 | 0.976 | (9, 8, 10) | 0.996 |
+| Q5 | (3, 2, 4) | (0.33, 0.22, 0.44) | 9 | 3 | 1.530 | 0.966 | (7, 7, 5) | 0.989 |
+| Q6 | (8, 3, 5) | (0.50, 0.19, 0.31) | 16 | 3 | 1.477 | 0.932 | (9, 7, 8) | 0.995 |
+| Q7 | (3, 0, 1) | (0.75, 0.00, 0.25) | 4 | 2 | 0.811 | 0.512 | (5, 2, 5) | 0.936 |
+| Q8 | (4, 6, 2) | (0.33, 0.50, 0.17) | 12 | 3 | 1.459 | 0.921 | (7, 7, 7) | 1.000 |
+| Q9 | (6, 5, 3) | (0.43, 0.36, 0.21) | 14 | 3 | 1.531 | 0.966 | (8, 7, 5) | 0.984 |
+| Q10 | (3, 5, 3) | (0.27, 0.45, 0.27) | 11 | 3 | 1.539 | 0.971 | (5, 7, 6) | 0.992 |
 
 Mean H / log2 3 over queries: **0.899** (mean H = 1.425 bits); sensitivity (grade ≥ 1): 0.977.
-Bands (descriptive convention: ≥ 0.95 balanced, 0.85–0.95 moderately balanced, < 0.85 imbalanced): balanced: Q3, Q4, Q5, Q9, Q10; moderately balanced: Q2, Q6, Q8; imbalanced: Q1, Q7.
+Range: 0.512 (Q7) to 0.989 (Q3).
 
 **Q7.** Only two facets (F1, F3) are substantively coverable in Q7's judged pool: F2 (knowledge distillation) has no grade-2 paper. S-recall@5 for Q7 therefore has denominator 2 (D17), so 0.5 means one of the two coverable facets, and no ranking can reach F2 within this pool. Q7 also has the lowest entropy and the fewest grade-2 judgments.
 

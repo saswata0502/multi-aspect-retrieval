@@ -219,7 +219,7 @@
    }
   },
   "A3 vs A2": {
-   "meaning": "fusion vs concatenation, same words: value of facet STRUCTURE beyond facet text",
+   "meaning": "fusion vs concatenation, same words: separate facet modelling vs one concatenated text",
    "metrics": {
     "ndcg": {
      "mean_a": 0.8872447330420112,

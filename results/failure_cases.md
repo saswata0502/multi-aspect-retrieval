@@ -88,9 +88,9 @@ Papers graded 2 on exactly one facet that dense:query ranks in its top 5 but fus
 - Q2 2410.09584 "Toward General Instruction-Following Alignment for Retrieval-Augmented" grades 1/0/2: dense rank 4 → fusion rank 6 (cos q 0.199; facet cos 0.418, 0.165, 0.131)
 - Q3 2301.11765 "ExplainableFold: Understanding AlphaFold Prediction with Explainable A" grades 2/1/1: dense rank 5 → fusion rank 7 (cos q 0.553; facet cos 0.492, 0.374, 0.360)
 
-## 4. MMR penalising useful papers because of document similarity
+## 4. MMR displacing useful papers
 
-Papers with a grade-2 facet in dense:query's top 5 that mmr:query pushes out of its top 5:
+[observed] Papers with a grade-2 facet in dense:query's top 5 that mmr:query pushes out of its top 5, with each paper's maximum cosine similarity to the papers MMR placed in its top 5. [inferred, not tested] That the similarity penalty is what displaced them: the MMR score also depends on query relevance, and no counterfactual run isolates the penalty.
 
 - Q1 2511.08916 "HalluClean: A Unified Framework to Combat Hallucinations in " grades 2/0/1: dense rank 5 → MMR rank 6; max similarity 0.776 to 2404.10774 (grades 2/0/2); MMR top 5 instead includes 2607.10626 (2/1/2)
 - Q2 2408.08067 "RAGChecker: A Fine-grained Framework for Diagnosing Retrieva" grades 1/0/2: dense rank 2 → MMR rank 7; max similarity 0.780 to 2504.20119 (grades 0/0/2); MMR top 5 instead includes 2307.02377 (0/0/0), 2504.08256 (2/2/0)

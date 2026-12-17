@@ -41,3 +41,9 @@ Every number in `report/` was cross-checked against the results files. Three err
 ## 5. Environment note
 
 The first rerun was slow. The project folder is in iCloud-synced `~/Documents`, the disk was 97% full, and about 19,000 venv files had been offloaded. Python re-downloaded them on import, and a targeted parallel prefetch of the needed package files resolved it. Results are unaffected; see `08_reproducibility.md`.
+
+## Wording adjustments (2026-12-17, after review)
+
+- **Changed:** entropy bands removed (normalized entropy reported as a continuous value); the fusion vs concatenation claim reworded; Q2 framed as one observed case; MMR analysis split into observed vs inferred; the S-recall denominator documented as our own design decision instead of being attributed to TREC.
+- **Check:** after regenerating, `results/eval_baselines.*`, `results/eval_exploratory.*`, `results/failure_cases.json` and `results/annotation_uncertainty.json` are byte-identical to before. `results/facet_entropy.json` and `results/case_studies.json` lost only the band fields; `results/ablation.json` changed one label. No numbers changed. Figures were not regenerated because none of their inputs or text changed.
+- **Tests:** 245 passed.

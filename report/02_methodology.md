@@ -66,6 +66,7 @@ The internal identifier `xquad:given` is kept for traceability.
 - **nDCG@5:** gain = max facet grade (linear, 0/1/2); ideal = the judged set sorted by gain.
 - **S-recall@5:** the share of *coverable* facets with a grade-2 paper in the top 5. Coverable means at least one judged paper in the query's pool is graded 2 on that facet.
   - **Q7:** only 2 facets (F1, F3) are coverable, so its denominator is 2.
+  - **This denominator is our own evaluation design decision (D17).** A facet that no judged paper covers cannot be reached by any ranking of the pool, so counting it would lower every method's score equally. We could not confirm that the TREC 2009 Web Track overview [14] explicitly prescribes this choice, so we do not attribute it to TREC.
 - **α-nDCG@5:** binary facet relevance (grade 2), α = 0.5, greedy ideal.
 - **Random baseline:** exact closed-form expectations: hypergeometric for α-nDCG and combinatorial for S-recall.
 

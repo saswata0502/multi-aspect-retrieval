@@ -55,7 +55,7 @@ Relative Δ = (mean A − mean B) / mean B. Per-query differences are in `result
   - The single nDCG loss is Q2. Its α-nDCG losses (Q2, Q4, Q6, Q8) are small, from −0.02 to −0.04.
 - **A3 vs A1: separate facet modeling also helps, but less.** [observed] Fusion never loses on nDCG (6/4/0).
   - It loses S-recall on Q6 (1.000 → 0.667) and α-nDCG on Q3, Q4 and Q6.
-- **A3 vs A2: no evidence that facet structure adds value over facet text.** [observed] With the same words, separate modeling scores below concatenation on all three means.
+- **A3 vs A2: static fusion did not outperform concatenation under our experimental setup.** [observed] With the same words, static fusion scores below concatenation on all three means. Only one form of separate facet modeling was tested (mean of facet cosines, λ = 0.5, facets embedded without the query), so this does not show that separate facet modeling cannot help in general.
   - Q2 is the only query where fusion beats concatenation on all three metrics.
   - [hypothesis] Averaging three facet cosines can dilute a strong match on one facet (see Q5 in `04_case_studies.md`). Each facet is also embedded without the query's context, while concatenation keeps the facets in context.
   - Both explanations are consistent with the case studies. Neither was tested directly.
@@ -68,7 +68,7 @@ Relative Δ = (mean A − mean B) / mean B. Per-query differences are in `result
 
 [observed] The reason is the composition of the pools:
 - Batch1 has 68 of 100 papers with at least one grade-2 facet, and 119 grade-2 facet judgments, an average of 11.9 per 10-paper pool.
-- The pools are mostly balanced across facets: the mean normalized facet entropy is 0.899.
+- Substantive relevance is spread fairly evenly over the facets in most pools: the mean normalized facet entropy is 0.899 (range 0.512 for Q7 to 0.989 for Q3; 8 of 10 queries ≥ 0.92).
 
 The exact random formula covers a facet with probability 1 − C(10 − m_f, 5) / C(10, 5), where m_f is the number of the query's papers graded 2 on that facet. A facet with m_f ≥ 4 is covered by a random top 5 with probability ≥ 0.976. [observed, `results/facet_entropy.md`] Random S-recall tracks both relevance density (Spearman ρ = +0.92) and facet entropy (ρ = +0.88) across queries.
 
@@ -78,7 +78,7 @@ So the pools are relevance-enriched by construction (D5: they were built from fi
 
 [observed] BM25 has nDCG 0.836 vs 0.784 for random, but S-recall 0.817 vs 0.895 and α-nDCG 0.643 vs 0.661. Its S-recall is below random on 4 queries: Q1 (0.667 vs 0.832), Q4 (0.667 vs 0.991), Q5 (0.333 vs 0.890) and Q7 (0.500 vs 0.708). Its α-nDCG is below random on the same 4 queries.
 
-[hypothesis] BM25 scores lexical overlap with the query text alone. It favors papers that repeat the query's dominant terms, and they tend to share one aspect. A random top 5 from a facet-balanced pool samples the facets more evenly. Section 6 of `06_failure_cases.md` shows generic or misleading query terms (for example "becom" in Q7, idf 2.71, and "model" in Q3, Q5 and Q10, df 1,029 of 1,364).
+[hypothesis] BM25 scores lexical overlap with the query text alone. It favors papers that repeat the query's dominant terms, and they tend to share one aspect. A random top 5 from a pool whose substantive relevance is spread over all facets samples the facets more evenly. Section 6 of `06_failure_cases.md` shows generic or misleading query terms (for example "becom" in Q7, idf 2.71, and "model" in Q3, Q5 and Q10, df 1,029 of 1,364).
 
 ### Why concatenation does best
 
@@ -95,7 +95,9 @@ So the pools are relevance-enriched by construction (D5: they were built from fi
 
 [observed, post-hoc diagnostic] After its first pick, the method's estimated coverage rises for all three facets at once. One paper typically has cosine 0.35–0.7 to every facet of its query. The facet term's share of the selected paper's score falls from 0.49 at step 1 to 0.34 at step 5. In Q2 the first pick (graded 0 on F1) sets F1's estimated coverage to 0.504. The paper that actually covers F1 (2407.01219, F1 = 2) then loses rank 5 to a 0/0/0 paper by 0.1538 vs 0.1563 (`04_case_studies.md`).
 
-[hypothesis] Embedding cosine is a weak signal of substantive facet relevance. The mean within-query AUC of facet cosine for picking out grade-2 papers is 0.722, and 7 facets are below 0.6 (`06_failure_cases.md`). Max-based coverage turns this noise into early, false "coverage" that suppresses facets which were never actually covered.
+[observed] Q2 is a concrete case of premature facet suppression, and the only one in the 10 queries (`06_failure_cases.md` §2). It accounts for the method's single S-recall loss. It does not account for the nDCG and α-nDCG losses on the other queries, where no facet was suppressed.
+
+[hypothesis, not established] Embedding cosine is a weak signal of substantive facet relevance: the mean within-query AUC of facet cosine for picking out grade-2 papers is 0.722, and 7 facets are below 0.6 (`06_failure_cases.md` §1). Max-based coverage may turn this noise into early, false "coverage" that reduces the facet credit of later candidates. The diagnostics are consistent with this but do not isolate it as the cause of the remaining losses.
 
 ### Why MMR raises S-recall over dense query-only but gives up relevance and α-nDCG
 
@@ -104,15 +106,17 @@ So the pools are relevance-enriched by construction (D5: they were built from fi
 - nDCG: 0.823 → 0.751 (1/3/6)
 - α-nDCG: 0.669 → 0.625 (2/1/7)
 
-It only ties fusion on S-recall (0.883) and stays below random (0.895) and concatenation (0.933). Across all 10 queries, 18 papers with a grade-2 facet in dense:query's top 5 are pushed out by MMR. They had cosine 0.49–0.87 to a paper MMR had already picked, which was often itself relevant (`06_failure_cases.md` §4).
+It only ties fusion on S-recall (0.883) and stays below random (0.895) and concatenation (0.933).
 
-[hypothesis] MMR penalizes papers for being similar to earlier picks, whatever facets they cover. In topical pools, relevant papers resemble each other, so MMR swaps relevant papers for dissimilar and often irrelevant ones. That lowers nDCG and α-nDCG and only sometimes adds a new facet.
+[observed] Across all 10 queries, 18 papers with a grade-2 facet in dense:query's top 5 are not in MMR's top 5. Each has cosine 0.49–0.87 to a paper MMR placed in its top 5, which was often itself relevant (`06_failure_cases.md` §4).
+
+[inferred, not tested] That the similarity penalty is what displaced these papers. MMR's score combines query relevance and the penalty, and no run isolates the penalty's contribution. The broader explanation is also a hypothesis: in topical pools relevant papers resemble each other, so a facet-agnostic penalty may swap relevant papers for dissimilar and often irrelevant ones, lowering nDCG and α-nDCG while only sometimes adding a new facet.
 
 ## 4. Summary of claims
 
 **Defensible:**
 1. Facet information helps over query-only dense ranking. Both facet-aware pre-specified methods improve all three means.
-2. In this setup, modeling facets separately (static fusion) performs no better than concatenating facet text; it scores lower on all three means.
+2. Static fusion did not outperform concatenation under our experimental setup; it scores lower on all three means. Only one fusion form was tested, so this is not evidence that separate facet modeling cannot help.
 3. The pools are relevance-enriched, so the exact random baseline is strong. It is essential context for the absolute scores.
 4. Neither exploratory reranker beats fusion or concatenation.
 

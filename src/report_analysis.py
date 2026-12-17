@@ -44,7 +44,7 @@ NAMES = {"ndcg": "nDCG@5", "s_recall": "S-recall@5", "alpha_ndcg": "α-nDCG@5"}
 ARMS = {"A1": "dense:query", "A2": "dense:query+facets", "A3": "fusion:given"}
 ABLATION = [("A2", "A1", "concatenated facets vs query only: value of adding facet text"),
             ("A3", "A1", "static facet fusion vs query only: value of modelling facets separately"),
-            ("A3", "A2", "fusion vs concatenation, same words: value of facet STRUCTURE beyond facet text")]
+            ("A3", "A2", "fusion vs concatenation, same words: separate facet modelling vs one concatenated text")]
 CASES = {"Q5": "Learning from limited labels: why concatenated facets outperform dense query-only",
          "Q6": "Gender bias in NLP: semantic similarity vs. genuine facet coverage",
          "Q2": "RAG improvement: why coverage-aware reranking loses S-recall against static fusion"}
@@ -363,8 +363,11 @@ def failure_md(fc: dict) -> str:
     L += [f"- {d['query']} {d['arxiv_id']} \"{d['title'][:70]}\" grades {'/'.join(map(str, d['grades']))}: dense rank "
           f"{d['dense_query_rank']} → fusion rank {d['fusion_rank']} (cos q {d['cos_query']:.3f}; facet cos "
           f"{', '.join(f'{v:.3f}' for v in d['cos_facets'])})" for d in fc["fusion_dilution"]]
-    L += ["", "## 4. MMR penalising useful papers because of document similarity", "",
-          "Papers with a grade-2 facet in dense:query's top 5 that mmr:query pushes out of its top 5:", ""]
+    L += ["", "## 4. MMR displacing useful papers", "",
+          "[observed] Papers with a grade-2 facet in dense:query's top 5 that mmr:query pushes out of its top 5, with each "
+          "paper's maximum cosine similarity to the papers MMR placed in its top 5. [inferred, not tested] That the "
+          "similarity penalty is what displaced them: the MMR score also depends on query relevance, and no "
+          "counterfactual run isolates the penalty.", ""]
     if not fc["mmr_penalty"]:
         L.append("Not observed.")
     L += [f"- {d['query']} {d['arxiv_id']} \"{d['title'][:60]}\" grades {'/'.join(map(str, d['grades']))}: dense rank "

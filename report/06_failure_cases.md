@@ -26,6 +26,7 @@
   - **What fusion does:** its top 5 covers F1 through 2407.01219 (F1 = 2, F1 cosine 0.542).
   - **What coverage-aware reranking does:** it ranks that paper **6th**. Before steps 1–5, its estimated F1 coverage is 0, 0.504, 0.573, 0.573, 0.573. The rise comes from 2504.20119 (F1 = 0) and RAGChecker (F1 = 1); neither is a grade-2 F1 paper.
   - **Outcome:** a 0/0/0 paper wins rank 5 by 0.1563 vs 0.1538, and S-recall drops from 0.667 to 0.333 (`04_case_studies.md`, Q2).
+- **Scope:** this is one concrete observed case. It explains the coverage-aware method's single S-recall loss, not its nDCG and α-nDCG losses on other queries, where no facet was suppressed.
 - [hypothesis] Suppression needs both false coverage and a sparse facet. That would explain why it occurs only once.
 
 ## 3. Static fusion dilutes specialized relevance (weak evidence)
@@ -37,15 +38,19 @@
 - **Stronger evidence is in Q5,** where averaging three facet cosines leaves Prototypical Networks (2/2/2, F1 cosine 0.644) out of fusion's top 5. Two 0/0/0 papers stay in, carried by their high query cosines (`04_case_studies.md`). That is dilution of a strong single-facet *signal*, not of a single-facet paper.
 - [hypothesis] Mean aggregation rewards papers that are moderately similar to every facet over papers that strongly match one facet. The evidence is limited (3 borderline cases plus Q5).
 
-## 4. MMR penalizes useful papers for document similarity
+## 4. MMR displaces useful papers
 
-- **18 papers across all 10 queries.** Each has a grade-2 facet, sits in dense:query's top 5, and is pushed out of MMR's top 5. Each has cosine 0.49–0.87 to a paper MMR already selected. Examples:
+**[observed] Ranking changes.**
+- **18 papers across all 10 queries.** Each has a grade-2 facet, sits in dense:query's top 5, and is not in MMR's top 5. Each has cosine 0.49–0.87 to a paper in MMR's top 5. Examples:
   - Q4 2110.08042 (2/1/2): rank 5 → 8, similarity 0.869 to 1706.06083 (2/2/1).
   - Q6 2009.05021 "Investigating Gender Bias in BERT" (2/2/2): rank 5 → 7, similarity 0.797 to 2101.09688 (2/1/2).
   - Q3 1602.04938 LIME (2/2/2): rank 3 → 7.
   - Q7 2108.04657 (2/0/1) and 2402.11187 (2/0/0) are replaced by three papers graded 0/0/0, 0/1/0 and 0/0/1.
 - **Net effect:** MMR's S-recall rises over dense:query in 2 queries and falls in 1. Its nDCG falls in 6 and α-nDCG in 7 (`03_results_and_ablation.md`).
-- [hypothesis] In topical pools, relevant papers resemble each other. A facet-agnostic similarity penalty therefore swaps relevant papers for dissimilar and often irrelevant ones.
+
+**[inferred, not tested] Explanations.**
+- That the similarity penalty caused each displacement. The high similarities are observed, but MMR's score also depends on query relevance, and no run isolates the penalty.
+- In topical pools, relevant papers resemble each other, so a facet-agnostic similarity penalty may swap relevant papers for dissimilar and often irrelevant ones.
 
 ## 5. Facet imbalance in the candidate pools
 

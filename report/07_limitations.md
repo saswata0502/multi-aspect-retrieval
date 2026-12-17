@@ -10,7 +10,7 @@ Each limitation points to the file that supports it.
 4. **Reranking of shared judged candidates, not full-corpus retrieval.** Every method reranks the same judged set. The results say nothing about recall from the full 1,364-paper corpus, nor about papers no pooling source retrieved. The greedy methods rerank only the judged set (D20).
 5. **How the corpus was built, and its biases.** Topical papers entered through keyword rules written from the facet text, which creates a lexical selection bias. Distractors come from 2023 only. The seeds are hand-picked landmark papers. Only five arXiv categories are included (`DATA.md`, *Known biases*).
 6. **Facets were defined by hand.** The facets come verbatim from the progress report. They overlap in places, notably Q5, Q7, Q8 and Q10 (D6). Other facet definitions could give different coverage results.
-7. **Equal facet weights.** Fusion and coverage-aware reranking weight the facets 1/3 each. The pools are not balanced (normalized entropy 0.512–0.989, `05_entropy_analysis.md`), and the facets may not matter equally to users.
+7. **Equal facet weights.** Fusion and coverage-aware reranking weight the facets 1/3 each. The pools' substantive relevance is not evenly spread in every query (normalized entropy 0.512–0.989, `05_entropy_analysis.md`), and the facets may not matter equally to users.
 8. **Judgments from title and abstract only.** Contributions or evaluations described only in the full text are invisible to the judgments. The guidelines cap such cases at grade 1, which may understate relevance.
 9. **Cosine similarity is a weak facet-relevance signal.**
    - **How well it separates grade-2 papers:** the mean within-query AUC is 0.722, and 7 of 29 facets are below 0.6 (`06_failure_cases.md` §1).
@@ -36,5 +36,5 @@ Each limitation points to the file that supports it.
 - **Batch2:** annotate the 50 extension pairs, if time allows. Report it as a disclosed post-hoc secondary analysis (D18). It would deepen the pools and reduce ceiling effects.
 - **A second annotator:** have someone else judge a subset, then measure agreement with `src/compare_annotations.py`.
 - **Better facet relevance:** use a dedicated signal, such as a cross-encoder or a supervised facet classifier, in place of raw cosine. Then retest coverage-aware reranking, including the standard xQuAD and PM2 formulations.
-- **Facet weights:** estimate them, or check whether proportional coverage (PM2) suits imbalanced pools better.
+- **Facet weights:** estimate them, or check whether proportional coverage (PM2) suits pools with uneven facet distributions better.
 - **Full-corpus evaluation:** evaluate on the whole corpus with deeper pooling, and use more queries so significance tests are possible.

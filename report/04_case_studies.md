@@ -27,7 +27,7 @@ Grades are listed F1/F2/F3.
 **Judged pool:**
 - Grade-2 counts (F1, F2, F3) = (3, 2, 4); 9 in total.
 - 5 of the 10 papers have at least one grade-2 facet.
-- H/log2 3 = 0.966: balanced but sparse.
+- H/log2 3 = 0.966 (substantive relevance spread fairly evenly over the facets), but only 9 grade-2 judgments, the third-sparsest pool.
 
 | Method | nDCG@5 | S-recall@5 | α-nDCG@5 |
 | --- | ---: | ---: | ---: |
@@ -149,7 +149,8 @@ Grades are listed F1/F2/F3.
 
 ### Interpretation
 
-- **[hypothesis] Coverage becomes a liability.** Coverage-aware reranking fails here because the estimated coverage is semantic, not substantive. A survey about evaluating RAG systems is semantically close to "retrieval and integration of knowledge", and that one similarity suppresses the only remaining F1 paper.
+- **[observed] A concrete case of premature facet suppression.** The trace shows estimated F1 coverage of 0.573 without any grade-2 F1 paper selected, and the only remaining grade-2 F1 paper losing rank 5 by 0.0025. It is the only such case in the 10 queries. It explains the method's one S-recall loss, not its underperformance on other queries.
+- **[hypothesis] Why it happened here.** The estimated coverage is semantic, not substantive. A survey about evaluating RAG systems is semantically close to "retrieval and integration of knowledge", and that similarity reduces the facet credit of the F1 paper.
 - **[hypothesis] The pool is sparse.** With only 6 grade-2 judgments, a single misallocated slot costs a whole facet (−0.333 S-recall). In dense pools such as Q3 and Q4, the same error would usually be absorbed.
 - **Success:** BM25's exact match on the acronym "RAG".
 - **Failure:** coverage-aware reranking chooses 2307.02377 (0/0/0) over 2407.01219 (F1 = 2).

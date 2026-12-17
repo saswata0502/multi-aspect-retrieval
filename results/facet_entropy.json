@@ -22,7 +22,6 @@
    "papers_with_any_grade2": 7,
    "entropy": 1.3250112108241772,
    "normalized_entropy": 0.8359889967247166,
-   "band": "imbalanced",
    "sensitivity_grade_ge1_counts": [
     7,
     4,
@@ -48,7 +47,6 @@
    "papers_with_any_grade2": 5,
    "entropy": 1.4591479170272448,
    "normalized_entropy": 0.9206198357143051,
-   "band": "moderately balanced",
    "sensitivity_grade_ge1_counts": [
     7,
     2,
@@ -74,7 +72,6 @@
    "papers_with_any_grade2": 9,
    "entropy": 1.568316493272887,
    "normalized_entropy": 0.989497538622715,
-   "band": "balanced",
    "sensitivity_grade_ge1_counts": [
     9,
     8,
@@ -100,7 +97,6 @@
    "papers_with_any_grade2": 10,
    "entropy": 1.5461796919474975,
    "normalized_entropy": 0.9755307720176266,
-   "band": "balanced",
    "sensitivity_grade_ge1_counts": [
     9,
     8,
@@ -126,7 +122,6 @@
    "papers_with_any_grade2": 5,
    "entropy": 1.5304930567574826,
    "normalized_entropy": 0.9656336071428252,
-   "band": "balanced",
    "sensitivity_grade_ge1_counts": [
     7,
     7,
@@ -152,7 +147,6 @@
    "papers_with_any_grade2": 8,
    "entropy": 1.4772170014624826,
    "normalized_entropy": 0.9320201587042914,
-   "band": "moderately balanced",
    "sensitivity_grade_ge1_counts": [
     9,
     7,
@@ -178,7 +172,6 @@
    "papers_with_any_grade2": 4,
    "entropy": 0.8112781244591328,
    "normalized_entropy": 0.5118595071429148,
-   "band": "imbalanced",
    "sensitivity_grade_ge1_counts": [
     5,
     2,
@@ -204,7 +197,6 @@
    "papers_with_any_grade2": 6,
    "entropy": 1.4591479170272448,
    "normalized_entropy": 0.9206198357143051,
-   "band": "moderately balanced",
    "sensitivity_grade_ge1_counts": [
     7,
     7,
@@ -230,7 +222,6 @@
    "papers_with_any_grade2": 7,
    "entropy": 1.5306189948485174,
    "normalized_entropy": 0.965713065231567,
-   "band": "balanced",
    "sensitivity_grade_ge1_counts": [
     8,
     7,
@@ -256,7 +247,6 @@
    "papers_with_any_grade2": 7,
    "entropy": 1.5394847569315018,
    "normalized_entropy": 0.9713067383178076,
-   "band": "balanced",
    "sensitivity_grade_ge1_counts": [
     5,
     7,
@@ -271,26 +261,8 @@
   "mean_normalized_entropy": 0.8988790055333075,
   "mean_sensitivity_normalized_entropy": 0.9766613405817758,
   "n_queries_defined": 10,
-  "bands": {
-   "balanced": [
-    "Q3",
-    "Q4",
-    "Q5",
-    "Q9",
-    "Q10"
-   ],
-   "moderately balanced": [
-    "Q2",
-    "Q6",
-    "Q8"
-   ],
-   "imbalanced": [
-    "Q1",
-    "Q7"
-   ]
-  },
-  "most_balanced": "Q3",
-  "least_balanced": "Q7"
+  "highest_normalized_entropy": "Q3",
+  "lowest_normalized_entropy": "Q7"
  },
  "associations": {
   "normalized_entropy": {

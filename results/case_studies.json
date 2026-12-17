@@ -26,7 +26,6 @@
     "papers_with_any_grade2": 5,
     "entropy": 1.5304930567574826,
     "normalized_entropy": 0.9656336071428252,
-    "band": "balanced",
     "sensitivity_grade_ge1_counts": [
      7,
      7,
@@ -806,7 +805,6 @@
     "papers_with_any_grade2": 8,
     "entropy": 1.4772170014624826,
     "normalized_entropy": 0.9320201587042914,
-    "band": "moderately balanced",
     "sensitivity_grade_ge1_counts": [
      9,
      7,
@@ -1588,7 +1586,6 @@
     "papers_with_any_grade2": 5,
     "entropy": 1.4591479170272448,
     "normalized_entropy": 0.9206198357143051,
-    "band": "moderately balanced",
     "sensitivity_grade_ge1_counts": [
      7,
      2,

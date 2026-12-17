@@ -33,8 +33,6 @@ from src.evaluate import EVAL_CONFIG, RANDOM, RESULTS, load_judgments
 
 EXPL_RESULTS = RESULTS / "eval_exploratory.json"
 N_FACETS = 3
-# Descriptive bands for H_norm (a reporting convention, not a statistical test).
-BANDS = ((0.95, "balanced"), (0.85, "moderately balanced"), (0.0, "imbalanced"))
 METHODS = [RANDOM, "bm25:query", "dense:query", "dense:query+facets", "fusion:given", "xquad:given", "mmr:query"]
 CONTRASTS = {"dense:query+facets - dense:query": ("dense:query+facets", "dense:query"),
              "fusion:given - dense:query": ("fusion:given", "dense:query"),
@@ -57,12 +55,6 @@ def normalized_entropy(counts: list[int], n_facets: int = N_FACETS) -> float | N
     return None if h is None else h / math.log2(n_facets)
 
 
-def band(h_norm: float | None) -> str:
-    if h_norm is None:
-        return "undefined (no substantive relevance)"
-    return next(label for lo, label in BANDS if h_norm >= lo)
-
-
 def facet_counts(judgments: dict[str, tuple[int, ...]], min_grade: int) -> list[int]:
     return [sum(g[f] >= min_grade for g in judgments.values()) for f in range(N_FACETS)]
 
@@ -74,7 +66,7 @@ def query_entropy(judgments: dict[str, tuple[int, ...]]) -> dict:
             "grade2_distribution": [round(c / t2, 4) for c in c2] if t2 else None,
             "total_grade2": t2, "coverable_facets": sum(c > 0 for c in c2),
             "papers_with_any_grade2": sum(max(g) == 2 for g in judgments.values()),
-            "entropy": entropy(c2), "normalized_entropy": normalized_entropy(c2), "band": band(normalized_entropy(c2)),
+            "entropy": entropy(c2), "normalized_entropy": normalized_entropy(c2),
             "sensitivity_grade_ge1_counts": c1, "sensitivity_entropy": entropy(c1),
             "sensitivity_normalized_entropy": normalized_entropy(c1)}
 
@@ -139,21 +131,23 @@ def to_markdown(res: dict) -> str:
          "is **not** the facet coverage of a ranked list (that is S-recall@r). A paper graded 2 on several facets counts "
          "once for each of them.", "",
          "**Equal facet weights ≠ balanced facets.** fusion:given and xquad:given weight the three facets equally "
-         "(1/3 each). That is a modelling choice; the pools themselves are often far from balanced, as the table shows.", "",
+         "(1/3 each). That is a modelling choice about the query; the pools themselves differ in how evenly their "
+         "substantive relevance is spread, as the table shows. Normalized entropy is reported as a continuous value; "
+         "no balanced/imbalanced categories are used.", "",
          "## Per query (primary: grade 2)", "",
-         "| Query | Grade-2 counts (F1, F2, F3) | Distribution | Total grade-2 | Coverable facets | H (bits) | H / log2 3 | Band | Sensitivity: grade ≥ 1 counts | Sensitivity H / log2 3 |",
-         "| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | ---: |"]
+         "| Query | Grade-2 counts (F1, F2, F3) | Distribution | Total grade-2 | Coverable facets | H (bits) | H / log2 3 | Sensitivity: grade ≥ 1 counts | Sensitivity H / log2 3 |",
+         "| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |"]
     f3 = lambda v: "n/a" if v is None else f"{v:.3f}"
     for q, r in pq.items():
         dist = "n/a" if r["grade2_distribution"] is None else "(" + ", ".join(f"{p:.2f}" for p in r["grade2_distribution"]) + ")"
         L.append(f"| {q} | {tuple(r['grade2_counts'])} | {dist} | {r['total_grade2']} | {r['coverable_facets']} | "
-                 f"{f3(r['entropy'])} | {f3(r['normalized_entropy'])} | {r['band']} | "
+                 f"{f3(r['entropy'])} | {f3(r['normalized_entropy'])} | "
                  f"{tuple(r['sensitivity_grade_ge1_counts'])} | {f3(r['sensitivity_normalized_entropy'])} |")
     s = res["summary"]
     L += ["", f"Mean H / log2 3 over queries: **{s['mean_normalized_entropy']:.3f}** (mean H = {s['mean_entropy']:.3f} bits); "
           f"sensitivity (grade ≥ 1): {s['mean_sensitivity_normalized_entropy']:.3f}.",
-          f"Bands (descriptive convention: ≥ 0.95 balanced, 0.85–0.95 moderately balanced, < 0.85 imbalanced): "
-          + "; ".join(f"{b}: {', '.join(qs) or 'none'}" for b, qs in s["bands"].items()) + ".", "",
+          f"Range: {pq[s['lowest_normalized_entropy']]['normalized_entropy']:.3f} ({s['lowest_normalized_entropy']}) to "
+          f"{pq[s['highest_normalized_entropy']]['normalized_entropy']:.3f} ({s['highest_normalized_entropy']}).", "",
           "**Q7.** Only two facets (F1, F3) are substantively coverable in Q7's judged pool: F2 (knowledge distillation) "
           "has no grade-2 paper. S-recall@5 for Q7 therefore has denominator 2 (D17), so 0.5 means one of the two "
           "coverable facets, and no ranking can reach F2 within this pool. Q7 also has the lowest entropy and the "
@@ -183,14 +177,13 @@ def main() -> int:
     metrics = json.loads(EXPL_RESULTS.read_text())["per_query"]
     defined = [r for r in per_query.values() if r["normalized_entropy"] is not None]
     sens = [r["sensitivity_normalized_entropy"] for r in per_query.values() if r["sensitivity_normalized_entropy"] is not None]
-    bands = {label: [q for q, r in per_query.items() if r["band"] == label] for _, label in BANDS}
     summary = {"mean_entropy": sum(r["entropy"] for r in defined) / len(defined),
                "mean_normalized_entropy": sum(r["normalized_entropy"] for r in defined) / len(defined),
                "mean_sensitivity_normalized_entropy": sum(sens) / len(sens),
-               "n_queries_defined": len(defined), "bands": bands,
-               "most_balanced": max((q for q in qids if per_query[q]["normalized_entropy"] is not None),
+               "n_queries_defined": len(defined),
+               "highest_normalized_entropy": max((q for q in qids if per_query[q]["normalized_entropy"] is not None),
                                     key=lambda q: per_query[q]["normalized_entropy"]),
-               "least_balanced": min((q for q in qids if per_query[q]["normalized_entropy"] is not None),
+               "lowest_normalized_entropy": min((q for q in qids if per_query[q]["normalized_entropy"] is not None),
                                      key=lambda q: per_query[q]["normalized_entropy"])}
     res = {"status": "POST-HOC (D21): prompted by presentation feedback after all experiments; descriptive only",
            "scope": "judged candidate pool per query (batch1), not the corpus; not ranked-list coverage",

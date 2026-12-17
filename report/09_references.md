@@ -38,7 +38,8 @@ All entries were verified on 2026-12-17 against authoritative records: the publi
     - **Cite for:** the arXiv metadata dataset behind the Kaggle snapshot.
     - **Note:** a workshop paper, not an ICLR main-conference paper.
 14. Charles L. A. Clarke, Nick Craswell, and Ian Soboroff. 2009. Overview of the TREC 2009 Web Track. In *Proceedings of TREC 2009*. NIST Special Publication 500-278. https://trec.nist.gov/pubs/trec18/papers/WEB09.OVERVIEW.pdf
-    - **Cite for:** the diversity task with subtopic-structured topics. It's also the source of the convention of leaving out subtopics that have no relevant documents.
+    - **Cite for:** the diversity task with subtopic-structured topics, evaluated with α-nDCG and intent-aware precision.
+    - **Do not cite it for the S-recall denominator.** The extracted text of the overview did not show an explicit rule for leaving out subtopics that have no relevant documents, so that choice is documented as our own design decision (D17).
 15. Apache Lucene. `BM25Similarity` Javadoc (9.9.0). https://lucene.apache.org/core/9_9_0/core/org/apache/lucene/search/similarities/BM25Similarity.html
     - **Cite for:** idf = log(1 + (N − df + 0.5)/(df + 0.5)), as documented there.
 16. Sentence-Transformers. all-mpnet-base-v2 (model card). Hugging Face. https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (accessed 2026-12-17).
@@ -52,7 +53,7 @@ All entries were verified on 2026-12-17 against authoritative records: the publi
 | Report section | References |
 | --- | --- |
 | Related work: diversification | 1, 2, 3, 14 |
-| Evaluation metrics | 4, 5, 6, 14 (convention behind D17's S-recall denominator) |
+| Evaluation metrics | 4, 5, 6, 14 (diversity evaluation context only; D17's denominator is our own choice) |
 | Retrieval methods | 7, 8, 9, 15 (BM25); 10, 11, 16 (dense) |
 | Data | 13, 17 |
 | Facet entropy (post-hoc) | 12 |
@@ -60,5 +61,5 @@ All entries were verified on 2026-12-17 against authoritative records: the publi
 ## Wording to use
 
 - "Our coverage-aware reranker is **inspired by xQuAD** [2]. It is not the standard xQuAD algorithm. It uses embedding cosines as facet relevance, max-based coverage, equal facet weights, and reranks only the judged candidate set."
-- "We report S-recall over the facets covered by at least one judged paper, following the TREC diversity practice of leaving out subtopics that have no relevant documents [14]."
-  - **Check this one yourself in the TREC 2009 overview before submission.** The reference itself is verified, but I did not confirm this specific practice inside the PDF.
+- "We report S-recall over the facets covered by at least one judged paper in the query's pool. This is our own evaluation design decision: a facet with no substantively relevant judged paper cannot be covered by any ranking of the pool. For Q7 the denominator is therefore 2."
+  - Do not attribute this choice to TREC [14]; its overview text did not explicitly support it.

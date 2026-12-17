@@ -13,10 +13,10 @@
 Mean nDCG@5, S-recall@5 and α-nDCG@5 over 10 queries for six rankers, with the exact random expectation as a dashed line. Every method ranks the same 10 judged papers per query. Concatenating the facet text with the query scores best on all three metrics. Random beats every method except concatenation on S-recall. \* = exploratory, designed after the ablation results. The x-axis starts at 0.5.
 
 **Figure 3 — Facet ablation per query** (`fig3_ablation_per_query`).
-Per-query differences between the pre-specified ablation arms: concatenation − query only, fusion − query only, and fusion − concatenation. Blue = the first method is better; red = worse; 0 = tie. Facet text helps over query-only, with the largest gains on Q5 and Q7. Modeling the facets separately (fusion) does no better than concatenation; Q2 is the exception.
+Per-query differences between the pre-specified ablation arms: concatenation − query only, fusion − query only, and fusion − concatenation. Blue = the first method is better; red = worse; 0 = tie. Facet text helps over query-only, with the largest gains on Q5 and Q7. Static fusion did not outperform concatenation in this setup; Q2 is the exception.
 
 **Figure 4 — Facet entropy of the judged pools (post-hoc)** (`fig4_facet_entropy`).
-Left: grade-2 judgments per facet in each query's 10-paper judged pool. Right: normalized Shannon entropy H/log₂3, with the grade ≥ 1 sensitivity value as a tick. The mean is 0.899. Q7 has no grade-2 paper for F2, so only two facets can be covered. The figure describes the judged pools, not the corpus or ranked-list coverage. The analysis was prompted by presentation feedback.
+Left: grade-2 judgments per facet in each query's 10-paper judged pool. Right: normalized Shannon entropy H/log₂3 as a continuous value, with the grade ≥ 1 sensitivity value as a tick. The mean is 0.899. Q7 has no grade-2 paper for F2, so only two facets can be covered. The figure describes the judged pools, not the corpus or ranked-list coverage. The analysis was prompted by presentation feedback.
 
 **Figure 7 — Relevance vs coverage** (`fig7_relevance_vs_coverage`).
 Mean nDCG@5 (relevance) against mean S-recall@5 (facet coverage) for each method. Marker area ∝ α-nDCG@5. Dashed lines mark the exact random expectation. Only concatenation is above random on both axes. MMR ties fusion on coverage but has the lowest relevance.

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from src.facet_entropy import band, entropy, normalized_entropy, query_entropy, spearman
+from src.facet_entropy import entropy, normalized_entropy, query_entropy, spearman
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results" / "facet_entropy.json"
@@ -30,7 +30,6 @@ def test_zero_count_facet_contributes_nothing():
 
 def test_no_substantive_relevance_is_undefined():
     assert entropy([0, 0, 0]) is None and normalized_entropy([0, 0, 0]) is None
-    assert band(None).startswith("undefined")
 
 
 def test_negative_counts_rejected():
@@ -38,9 +37,12 @@ def test_negative_counts_rejected():
         entropy([1, -1, 2])
 
 
-def test_bands():
-    assert band(1.0) == "balanced" and band(0.95) == "balanced"
-    assert band(0.9) == "moderately balanced" and band(0.5) == "imbalanced"
+def test_no_categorical_bands():
+    # Normalized entropy is reported as a continuous value only (no balanced/imbalanced categories).
+    r = query_entropy({"a": (2, 0, 1), "b": (2, 2, 0)})
+    assert "band" not in r
+    res = json.loads(RES.read_text())
+    assert all("band" not in q for q in res["per_query"].values()) and "bands" not in res["summary"]
 
 
 def test_query_entropy_counts_primary_and_sensitivity():
