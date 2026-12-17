@@ -32,3 +32,19 @@ independent of file order, and free of any relevance ranking.
 - _Category bias._ Only five categories; work in cs.IR, cs.NE, cs.CY etc. appears only if cross-listed.
 
 **Freeze rule.** After `git tag corpus-v1`, corpus.json is never edited or rebuilt. The hash test enforces this.
+
+## Candidate pools and relevance judgments
+
+**Pools (D5, D15, tag `pools-v1`).**
+- **Sources:** five label-free retrieval sources per query: BM25(query), dense(query), dense(F1), dense(F2), dense(F3).
+- **Construction:** deterministic round-robin, 15 candidates per query (10 core + 5 extension), 150 pairs in total.
+- **Files:** `data/candidate_pool.json` holds alphabetically sorted ID lists. `data/pool_metadata.json` holds fill order, tranche, source ranks and the hashes of the inputs.
+- **Enrichment:** the pools are relevance-enriched by design. They describe what the retrievers surface, not the corpus.
+
+**Judgments (D4, D16, D18, tag `annotations-batch1-v1`).**
+- **Blind sheets:** `data/annotation/batch1.csv` and `batch2.csv` have a seeded shuffle and anonymous IDs. No source, rank, score, provenance or seed status is shown. `key.json` maps IDs back to papers.
+- **Grades:** 0/1/2 per facet, from title and abstract only, following `data/annotation/guide.md` (guidelines v1.2). When torn between grades, the lower grade is chosen and the row flagged `uncertain`.
+- **Evaluated set:** `batch1_judged.csv`, 100 pairs (the core 10 per query), validated with `python -m src.validate_annotations data/annotation/batch1_judged.csv --final`. It is the primary evaluation set (D18). Batch2 (50 extension pairs) is not annotated.
+- **Contents:** 22 rows are flagged uncertain (`results/annotation_uncertainty.md`). 68 of the 100 papers have at least one grade-2 facet. Grade-2 counts per facet and the facet entropy per query are in `results/facet_entropy.md`.
+- **Annotation process:** *pending confirmation by the project owner* (see `PROJECT_LOG.md`, change log 2026-12-17).
+
