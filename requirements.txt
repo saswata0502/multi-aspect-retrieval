@@ -6,3 +6,5 @@ pytest>=8.0
 # Stage 2
 nltk>=3.8                    # Porter stemmer for BM25 preprocessing (no data download needed)
 sentence-transformers>=3.0   # dense retrieval (installs torch and huggingface_hub)
+# Report figures (src/make_figures.py)
+matplotlib>=3.8
